@@ -249,7 +249,7 @@ medical_imaging:
   description: "Building AI that clinicians can trust, bridging the gap between algorithmic performance and real clinical impact."
   papers:
     - title: "Lethe: How Hard Is It to Forget? A Benchmark for Federated Unlearning in Medical Imaging"
-      authors: "<strong>Shengchao Chen</strong>, Ting Shu"
+      authors: "<strong>Shengchao Chen</strong>"
       conference_short: AAAI
       conference: "Forty-First AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2027."
       pdf: "https://arxiv.org/pdf/2608.01094"
