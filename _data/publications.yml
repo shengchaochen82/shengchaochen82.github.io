@@ -3,6 +3,12 @@ federated_tsfm:
   color: "#3b82f6"
   description: "Pushing foundation models to learn at scale across distributed, privacy-sensitive data without ever centralizing it."
   papers:
+    - title: "Rethinking Federated Time Series Pretraining Through Shared Latent Dynamics"
+      authors: "<strong>Shengchao Chen</strong>, Jing Jiang, Dikai Liu, Guodong Long"
+      conference_short: ICLR
+      conference: "The Fifteenth International Conference on Learning Representations <strong>(ICLR)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2027."
+      pdf: "https://openreview.net/pdf?id=5667wgMum7"
+
     - title: "Bi-Level Heterogeneous Learning for Time Series Foundation Models: A Federated Learning Approach"
       authors: "<strong>Shengchao Chen</strong>, Guodong Long, Dikai Liu, Jing Jiang"
       conference_short: arXiv
@@ -82,8 +88,8 @@ agentic_rl:
   papers:
     - title: "Toward Counterfactual Learning for Selective Re-Examination in Agentic Visual Search"
       authors: "Ao Chen, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup> (Project Leader), Yan Luximon<sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>"
-      conference_short: arXiv
-      conference: "arXiv preprint arXiv:2611.00848 <span class='classic-tag-blue'>[Preprint]</span>, 2026."
+      conference_short: ICLR
+      conference: "The Fifteenth International Conference on Learning Representations <strong>(ICLR)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2027."
       pdf: "https://arxiv.org/abs/2611.00848"
 
     - title: "Policy-Adaptive Credit Assignment for Spatial Reasoning with Verifiable Rewards"
