@@ -3,6 +3,7 @@ title: "From Surrogates to Agents: What Photonics Taught Me About AI for Science
 description: "Optical fiber design was my master's project and my first taste of research, back when that meant asking a conventional neural network for a number. Then ChatGPT arrived, and I went back to that narrow problem with very different tools. What changed, what did not, and the lessons I think AI for science keeps having to relearn."
 tags: [AI for science, agents, reflections]
 cover: surrogates-to-agents.svg
+image: /assets/img/share/from-surrogates-to-agents.png
 ---
 
 Optical fiber design was the first research problem I ever worked on. It was my master's project, and like most master's projects it was narrow: take a photonic crystal fiber and use a neural network to predict how it behaves. At the time, that was what machine learning for science meant in practice. You trained a conventional network on simulated data and asked it for a number.
@@ -80,7 +81,7 @@ Once a model can hold domain knowledge in words, the next step is to let it act.
     <li><span class="post-loop-name">Language</span><span class="post-loop-desc">Read scientific data and the heuristics behind it</span></li>
     <li><span class="post-loop-name">Agents</span><span class="post-loop-desc">Propose, simulate, critique and remember</span></li>
   </ol>
-  <p class="post-loop-return"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Each era kept the simulator, and changed what sat around it</p>
+  <p class="post-loop-return"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12A7.5 7.5 0 1 1 17.3 6.7L20 9.4"/><path d="M20 4.4v5h-5"/></svg> Each era kept the simulator, and changed what sat around it</p>
   <figcaption>Four ways I have tried to get from a trusted simulator to a useful design.</figcaption>
 </figure>
 

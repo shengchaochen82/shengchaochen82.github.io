@@ -1,0 +1,21 @@
+{%- comment -%}
+  Link-preview tags (Open Graph, read by LinkedIn, Slack, WeChat and X).
+  Params: title, description, url, image (site path or full URL; defaults to the avatar),
+  image_width, image_height, image_alt, type (website | article), card (summary | summary_large_image).
+{%- endcomment -%}
+{%- assign sm_image = include.image | default: site.avatar | remove_first: "./" -%}
+{%- unless sm_image contains "://" -%}
+  {%- assign sm_first = sm_image | slice: 0 -%}
+  {%- if sm_first != "/" -%}{%- assign sm_image = "/" | append: sm_image -%}{%- endif -%}
+  {%- assign sm_image = sm_image | absolute_url -%}
+{%- endunless %}
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:type" content="{{ include.type | default: 'website' }}">
+<meta property="og:title" content="{{ include.title | strip_html | escape }}">
+<meta property="og:description" content="{{ include.description | strip_html | normalize_whitespace | escape }}">
+<meta property="og:url" content="{{ include.url }}">
+<meta property="og:image" content="{{ sm_image }}">
+{% if include.image_width %}<meta property="og:image:width" content="{{ include.image_width }}">
+<meta property="og:image:height" content="{{ include.image_height }}">
+{% endif %}{% if include.image_alt %}<meta property="og:image:alt" content="{{ include.image_alt | strip_html | escape }}">
+{% endif %}<meta name="twitter:card" content="{{ include.card | default: 'summary' }}">

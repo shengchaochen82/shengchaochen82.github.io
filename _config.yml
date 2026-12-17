@@ -1,24 +1,27 @@
-# Basic Information 
+# Basic information
 title: Shengchao Chen
-position: Human
 affiliation: University of Technology Sydney
 affiliation_link: https://www.uts.edu.au/
 email: shengchao.chen.uts (AT) gmail.com
+url: https://shengchaochen82.github.io
+timezone: Australia/Sydney
 
-# Search Engine Optimization (SEO)
-# The following information is used to improve the website traffic from search engines, e.g., Google.
+# Search engine optimization (SEO)
 keywords: Shengchao Chen, agentic AI, post-training, foundation models, reinforcement learning, University of Technology Sydney
 description: Academic homepage of Shengchao Chen, Australian Artificial Intelligence Institute, University of Technology Sydney. Research on agentic AI, post-training, and foundation models.
-canonical: https://shengchaochen82.github.io/
 
-# Links 
-# If you don't need one of them, you may delete the corresponding line.
+# Profiles (Google Scholar and ORCID appear next to the name on the homepage)
 google_scholar: https://scholar.google.com/citations?user=9R3tsmUAAAAJ&hl=en
-cv_link: assets/files/curriculum_vitae.pdf
+orcid: https://orcid.org/0000-0001-9992-2264
 github_link: https://github.com/shengchaochen82/Awesome-Foundation-Models-for-Weather-and-Climate
 linkedin: https://www.linkedin.com/in/shengchao-chen-6059302b9/?originalSubdomain=au
 blog_link: /blog/
-timezone: Australia/Sydney
+
+# Profile picture (also the link-preview image of the homepage)
+avatar: ./assets/img/avatar.jpg
+
+# Footer with the visitor map and the "Last updated" line
+enable_footnote: true
 
 # Blog posts live at /blog/<title>/ and use the blog layout
 defaults:
@@ -29,42 +32,19 @@ defaults:
       layout: blog
       permalink: /blog/:title/
 
-# Images (e.g., your profile picture and your website's favicon) 
-# "favicon" and "favicon_dark" are used for the light and dark modes, respectively. 
-avatar: ./assets/img/avatar.jpg
-favicon: ./assets/img/favicon.png
-favicon_dark: ./assets/img/favicon-dark.png
+# Atom feed of the blog (/feed.xml), sitemap (/sitemap.xml) and robots.txt
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
 
-# Footnote
-# You may use the option to disable the footnote, "Powered by Jekyll and Minimal Light theme."
-enable_footnote: true
+author:
+  name: Shengchao Chen
+  uri: https://shengchaochen82.github.io/
 
-# Under Reconstruction Overlay
-# Set to true to show a full-screen "coming soon" overlay while redesigning.
-# Set to false (or remove) to restore the normal site.
-under_reconstruction: false
-
-# Auto Dark Mode
-# You may use the option to disable the automatic dark theme
-auto_dark_mode: true
-
-# Font
-# You can use this option to choose between Serif or Sans Serif fonts.
-font: "Serif" # or "Sans Serif"
-
-# Use this project as a remote theme for GitHub Pages
-# See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll
-remote_theme: yaoyao-liu/minimal-light
-
-# The following files will be removed from the generated website.
+# Files kept out of the generated website
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
-  - README_zh_Hans.md
-  - README_zh_Hant.md
-  - README_de.md
   - LICENSE
   - docs/
-  - minimal-light.gemspec
-  - html_source_file/

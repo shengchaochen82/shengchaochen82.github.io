@@ -3,6 +3,11 @@
     var root = document.documentElement;
     var button = document.getElementById('theme-toggle');
     var system = window.matchMedia('(prefers-color-scheme: dark)');
+    var svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+    var icons = {
+      moon: svg + '<path d="M20.4 13.6A8.6 8.6 0 1 1 10.4 3.6a7.4 7.4 0 0 0 10 10z"/></svg>',
+      sun: svg + '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.28 5.28l1.77 1.77M16.95 16.95l1.77 1.77M5.28 18.72l1.77-1.77M16.95 7.05l1.77-1.77"/></svg>'
+    };
 
     function current() {
       return root.dataset.theme || (system.matches ? 'dark' : 'light');
@@ -11,7 +16,7 @@
     function render() {
       var dark = current() === 'dark';
       var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
-      button.querySelector('i').className = 'fa-regular ' + (dark ? 'fa-sun' : 'fa-moon');
+      button.innerHTML = dark ? icons.sun : icons.moon;
       button.setAttribute('aria-label', label);
       button.title = label;
     }

@@ -1,6 +1,5 @@
 federated_tsfm:
   title: "Large-Scale Distributed Foundation Models"
-  icon: "fa-network-wired"
   color: "#3b82f6"
   description: "Pushing foundation models to learn at scale across distributed, privacy-sensitive data without ever centralizing it."
   papers:
@@ -15,8 +14,6 @@ federated_tsfm:
       conference_short: ICLR
       conference: "The Fourteenth International Conference on Learning Representations <strong>(ICLR)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2026."
       pdf: "https://arxiv.org/abs/2508.04045"
-      bibtex: "https://bib.yliu.me/MICCAI23.txt"
-      image: "./assets/img/fedal.png"
 
     - title: "Federated Foundation Models on Heterogeneous Time Series"
       authors: "<strong>Shengchao Chen</strong>, Guodong Long, Jing Jiang, Chengqi Zhang"
@@ -24,46 +21,33 @@ federated_tsfm:
       conference: "Thirty-Ninth AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2025."
       pdf: "https://arxiv.org/pdf/2412.08906"
       code: "https://github.com/shengchaochen82/FFTS"
-      bibtex: "https://bib.yliu.me/MICCAI23.txt"
-      image: "./assets/img/TSFM.png"
 
     - title: "Federated Intelligence in Web: A Tutorial"
       authors: "Peng Yan*, <strong>Shengchao Chen*</strong>, Guodong Long*"
       conference_short: WWW
       conference: "Companion Proceedings of the ACM on Web Conference <strong>(WWW)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2025."
       pdf: "https://dl.acm.org/doi/abs/10.1145/3701716.3715864"
-      bibtex: "https://bib.yliu.me/MICCAI23.txt"
-      image: "./assets/img/tutor.png"
 
     - title: "Personalized Adapter for Large Meteorology Model on Devices: Towards Weather Foundation Models"
       authors: "<strong>Shengchao Chen</strong>, Guodong Long, Jing Jiang, Chengqi Zhang"
       conference_short: NeurIPS
       conference: "Thirty-Eighth Annual Conference on Neural Information Processing Systems <strong>(NeurIPS)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2024."
       pdf: "https://arxiv.org/pdf/2405.20348"
-      code: "https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/LMWeather.png"
 
     - title: "Federated Prompt Learning for Weather Foundation Models on Devices"
       authors: "<strong>Shengchao Chen</strong>, Guodong Long, Tao Shen, Jing Jiang, Chengqi Zhang"
       conference_short: IJCAI
       conference: "The 33rd International Joint Conference on Artificial Intelligence <strong>(IJCAI)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2024."
       pdf: "https://arxiv.org/pdf/2305.14244"
-      code: "https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/FedPoD.png"
 
     - title: "Prompt Federated Learning for Weather Forecasting: Toward Foundation Models on Meteorological Data"
       authors: "<strong>Shengchao Chen</strong>, Guodong Long, Tao Shen, Jing Jiang, Chengqi Zhang"
       conference_short: IJCAI-2023
       conference: "The 32rd International Joint Conference on Artificial Intelligence <strong>(IJCAI)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2023."
       pdf: "https://www.ijcai.org/proceedings/2023/0393.pdf"
-      bibtex: "https://bib.yliu.me/MICCAI23.txt"
-      image: "./assets/img/metepfl.png"
 
 agent_sci_design:
   title: "Agent for Scientific Design"
-  icon: "fa-robot"
   color: "#8b5cf6"
   description: "Building autonomous agents that reason, critique, and iterate their way to better scientific and engineering designs."
   papers:
@@ -93,119 +77,98 @@ agent_sci_design:
 
 agentic_rl:
   title: "Agentic RL & VLM/LLM Post-training"
-  icon: "fa-brain"
   color: "#f59e0b"
   description: "Training agentic language and vision-language models to plan, act, and improve through reinforcement learning."
   papers:
     - title: "Toward Counterfactual Learning for Selective Re-Examination in Agentic Visual Search"
-      authors: "Ao Chen, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup> (Project Leader), Yan Luximon<sup><i class='fa-regular fa-envelope fa-xs'></i></sup>"
+      authors: "Ao Chen, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup> (Project Leader), Yan Luximon<sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>"
       conference_short: arXiv
       conference: "arXiv preprint arXiv:2611.00848 <span class='classic-tag-blue'>[Preprint]</span>, 2026."
       pdf: "https://arxiv.org/abs/2611.00848"
 
     - title: "Policy-Adaptive Credit Assignment for Spatial Reasoning with Verifiable Rewards"
-      authors: "Hailiang Yang, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup> (Project Leader)"
+      authors: "Hailiang Yang, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup> (Project Leader)"
       conference_short: arXiv
       conference: "arXiv preprint arXiv:2610.26410 <span class='classic-tag-blue'>[Preprint]</span>, 2026."
       pdf: "https://arxiv.org/abs/2610.26410"
 
     - title: "LURE: Pursuit-Evasion Self-Play for Zero-Data Multi-Step Reasoning"
-      authors: "Jing Yu, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup> (Project Leader), Yiyun Tan"
+      authors: "Jing Yu, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup> (Project Leader), Yiyun Tan"
       conference_short: arXiv
       conference: "arXiv preprint arXiv:2608.21871 <span class='classic-tag-blue'>[Preprint]</span>, 2026."
       pdf: "https://arxiv.org/abs/2608.21871"
 
     - title: "Hider–Seeker Self-Play: Geometry-Verifiable Process Rewards for Long-Horizon Visual Search"
-      authors: "Yu Mao, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup> (Project Leader)"
+      authors: "Yu Mao, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup> (Project Leader)"
       conference_short: NeurIPS
       conference: "Fortieth Annual Conference on Neural Information Processing Systems <strong>(NeurIPS)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2026."
 
     - title: "AtmoZero: Self-Play Post-Training for Caption-Free Weather Time-Series Captioning"
-      authors: "Qirui Zheng, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup> (Project Leader)"
+      authors: "Qirui Zheng, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup> (Project Leader)"
       conference_short: NeurIPS
       conference: "Fortieth Annual Conference on Neural Information Processing Systems <strong>(NeurIPS)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2026."
 
 ai4science:
   title: "Early AI for Science Work"
-  icon: "fa-flask"
   color: "#10b981"
   description: "Treating AI as a scientific instrument that can reason, design, and discover alongside human experts."
   papers:
     - title: "Towards Scalable and Accurate Property Prediction for Photonic Crystal Fibers with Federated Learning"
-      authors: "Guanjun Wang, Jiacheng Liu, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup>, Sufen Ren"
+      authors: "Guanjun Wang, Jiacheng Liu, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>, Sufen Ren"
       conference_short: Optics Express
       conference: "Optics Express 33 (16), 33421-33434, 2025. <span class='classic-tag'>[JCR Q1]</span>"
       pdf: "https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-16-33421&id=570612"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
     - title: "Optimizing Low-Resolution Spectral Demodulation for Long-Period Fiber Gratings Using Residual Convolutional Neural Networks"
-      authors: "Guanjun Wang, Jiacheng Liu, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup>, Sufen Ren"
+      authors: "Guanjun Wang, Jiacheng Liu, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>, Sufen Ren"
       conference_short: Optics Express
       conference: "Optics Express 33 (4), 8225-8238, 2025. <span class='classic-tag'>[JCR Q1]</span>"
       pdf: "https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-4-8225&id=569153"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
     - title: "Towards Robust Machine Learning-Based LPFG Temperature Sensing Demodulation with Limited Data via Diffusion Models"
-      authors: "Guanjun Wang, Jianxun Liu, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup>, Sufen Ren"
+      authors: "Guanjun Wang, Jianxun Liu, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>, Sufen Ren"
       conference_short: Optics Commun.
       conference: "Optics Communications, 132263, 2025. <span class='classic-tag'>[JCR Q2]</span>"
       pdf: "https://www.sciencedirect.com/science/article/abs/pii/S0030401825000634"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
     - title: "Federated Learning-Based Wavelength Demodulation System for Multi-Point Distributed Multi-Peak FBG Sensors"
-      authors: "Xuan Hou, Sufen Ren, Kebei Yu, Yule Hu, Haoyang Xu, Chenyang Xue, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup>, Guanjun Wang"
+      authors: "Xuan Hou, Sufen Ren, Kebei Yu, Yule Hu, Haoyang Xu, Chenyang Xue, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>, Guanjun Wang"
       conference_short: Optics Express
       conference: "Optics Express 32 (23), 41297-41313, 2024. <span class='classic-tag'>[JCR Q1]</span>"
       pdf: "https://opg.optica.org/oe/fulltext.cfm?uri=oe-32-23-41297&id=534040"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
     - title: "Collaborative Photonic Crystal Fiber Property Optimization: A New Paradigm for Reverse Design"
       authors: "<strong>Shengchao Chen</strong>, Xinchen Wang, Sufen Ren, Jianli Yang, Yaqian Zhang, Guanjun Wang"
       conference_short: IEEE PTL
       conference: "IEEE Photonics Technology Letters 35 (19), 1035-1038, 2023. <span class='classic-tag'>[JCR Q2]</span>"
       pdf: "https://ieeexplore.ieee.org/abstract/document/10260931"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
     - title: "Efficient Calculation of Optical Properties of Suspended-Core Fiber via a Machine Learning Algorithm"
       authors: "Shuyu Yuan*, <strong>Shengchao Chen*</strong>, Jianli Yang, Qian Yang, Sufen Ren, Guanjun Wang, Benguo Yu"
       conference_short: Applied Optics
       conference: "Applied Optics 61 (19), 5714-5721, 2022. <span class='classic-tag'>[JCR Q2]</span>"
       pdf: "https://opg.optica.org/ao/fulltext.cfm?uri=ao-61-19-5714&id=475801"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
     - title: "Fabry-Perot Interferometric Sensor Demodulation System Utilizing Multi-Peak Wavelength Tracking and Neural Network Algorithm"
       authors: "<strong>Shengchao Chen</strong>, Feifan Yao, Sufen Ren, Jianli Yang, Qian Yang, Shuyu Yuan, Guanjun Wang, Mengxing Huang"
       conference_short: Optics Express
       conference: "Optics Express 30 (14), 24461-24480, 2022. <span class='classic-tag'>[JCR Q1]</span>"
       pdf: "https://opg.optica.org/oe/fulltext.cfm?uri=oe-30-14-24461&id=475800"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
     - title: "Cost-Effective Improvement of the Performance of AWG-Based FBG Wavelength Interrogation via a Cascaded Neural Network"
       authors: "<strong>Shengchao Chen</strong>, Feifan Yao, Sufen Ren, Guanjun Wang, Mengxing Huang"
       conference_short: Optics Express
       conference: "Optics Express 30 (5), 7647-7663, 2022. <span class='classic-tag'>[JCR Q1]</span>"
       pdf: "https://opg.optica.org/oe/fulltext.cfm?uri=oe-30-5-7647&id=470104"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
     - title: "Reconstruction of Fabry-Perot Interferometric Sensor Spectrum from Extremely Sparse Sampling Points Using Dense Neural Network"
       authors: "<strong>Shengchao Chen</strong>, Sufen Ren, Jianli Yang, Feifan Yao, Qian Yang, Lu Wang, Guanjun Wang, Mengxing Huang"
       conference_short: IEEE PTL
       conference: "IEEE Photonics Technology Letters 34 (24), 1337-1340, 2022. <span class='classic-tag'>[JCR Q2]</span>"
       pdf: "https://ieeexplore.ieee.org/abstract/document/9950429"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/survey.png"
 
 remote_sensing:
   title: "Remote Sensing Intelligence"
-  icon: "fa-satellite"
   color: "#f59e0b"
   description: "Turning raw signals from sky and space into real-time, actionable understanding of a changing planet."
   papers:
@@ -214,37 +177,27 @@ remote_sensing:
       conference_short: KBS
       conference: "Knowledge-Based Systems <strong>(KBS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2024."
       pdf: "https://ieeexplore.ieee.org/abstract/document/10050021/"
-      code: "https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/freelunch.png"
 
     - title: "MASK-CNN-Transformer for Real-Time Multi-Label Weather Recognition"
       authors: "<strong>Shengchao Chen</strong>, Ting Shu, Huan Zhao, Yuan Yan Tang"
       conference_short: KBS
       conference: "Knowledge-Based Systems <strong>(KBS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2023."
       pdf: "https://www.sciencedirect.com/science/article/abs/pii/S0950705123006317"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/mask.png"
 
     - title: "TempEE: Temporal-Spatial Parallel Transformer for Radar Echo Extrapolation Beyond Auto-Regression"
       authors: "<strong>Shengchao Chen</strong>, Ting Shu, Huan Zhao, Guo Zhong, Xunlai Chen"
       conference_short: IEEE TGRS
       conference: "IEEE Transactions on Geoscience and Remote Sensing <strong>(IEEE TGRS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2023."
       pdf: "https://ieeexplore.ieee.org/abstract/document/10238744"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/tempee.png"
 
     - title: "Dynamic Multiscale Fusion Generative Adversarial Network for Radar Image Extrapolation"
       authors: "<strong>Shengchao Chen</strong>, Ting Shu, Huan Zhao, Qilin Wan, Jincan Huang, Cailing Li"
       conference_short: IEEE TGRS
       conference: "IEEE Transactions on Geoscience and Remote Sensing <strong>(IEEE TGRS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2022."
       pdf: "https://ieeexplore.ieee.org/abstract/document/9837952"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/mask.png"
 
 medical_imaging:
   title: "Trustworthy Medical AI"
-  icon: "fa-heart-pulse"
   color: "#ef4444"
   description: "Building AI that clinicians can trust, bridging the gap between algorithmic performance and real clinical impact."
   papers:
@@ -256,7 +209,7 @@ medical_imaging:
       code: "https://github.com/shengchaochen82/Lethe"
 
     - title: "Visual and Textual Spaces Both Matter: Taming CLIP for Non-IID Federated Medical Image Classification"
-      authors: "Lulu Feng, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup>"
+      authors: "Lulu Feng, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>"
       conference_short: KBS
       conference: "Knowledge-Based Systems <strong>(KBS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2026."
       pdf: "https://www.sciencedirect.com/science/article/abs/pii/S0950705126002662"
@@ -265,7 +218,6 @@ medical_imaging:
       authors: "<strong>Shengchao Chen</strong>, Ting Shu"
       conference_short: ACMMM
       conference: "The 34th ACM International Conference on Multimedia <strong>(ACM MM)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2026."
-      image: "./assets/img/fm2.png"
 
     - title: "Restyled, Tuning, and Alignment: Taming VLMs for Federated Non-IID Medical Image Analysis"
       authors: "<strong>Shengchao Chen</strong>, Ting Shu"
@@ -274,121 +226,19 @@ medical_imaging:
       pdf: "https://link.springer.com/chapter/10.1007/978-3-032-04971-1_50"
 
     - title: "Taming Vision-Language Models for Foundation Models on Heterogeneous Medical Imaging Modalities"
-      authors: "Lulu Feng, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup>"
+      authors: "Lulu Feng, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>"
       conference_short: ICMR
       conference: "The 15th ACM International Conference on Multimedia Retrieval <strong>(ICMR)</strong> <span class='classic-tag'>[Core B/CCF-B]</span>, 2025."
       pdf: "https://dl.acm.org/doi/abs/10.1145/3701716.3715864"
-      bibtex: "https://bib.yliu.me/MICCAI23.txt"
-      image: "./assets/img/icmr.png"
 
     - title: "Interpretable CNN-Multilevel Attention Transformer for Rapid Recognition of Pneumonia from Chest X-Ray Images"
       authors: "<strong>Shengchao Chen</strong>, Sufen Ren, Guanjun Wang, Mengxing Huang, Chenyang Xue"
       conference_short: IEEE JBHI
       conference: "IEEE Journal of Biomedical and Health Informatics <strong>(IEEE JBHI)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2024."
       pdf: "https://ieeexplore.ieee.org/abstract/document/10050021/"
-      code: "https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/medical.png"
 
     - title: "Ensemble Learning for Retinal Disease Recognition under Limited Resources"
-      authors: "Jian Wang, Hui Peng, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup>, Sufen Ren"
+      authors: "Jian Wang, Hui Peng, <strong>Shengchao Chen</strong><sup><span class='icon-mail' role='img' aria-label='corresponding author'></span></sup>, Sufen Ren"
       conference_short: Med. Biol. Eng. Comput.
       conference: "Medical & Biological Engineering & Computing 62 (9), 2839-2852, 2024. <span class='classic-tag'>[JCR Q2]</span>"
       pdf: "https://link.springer.com/article/10.1007/s11517-024-03050-8"
-      bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-      image: "./assets/img/medical.png"
-
-
-main:
-  - title: "Federated Intelligence in Web: A Tutorial"
-    authors: "Peng Yan*, <strong>Shengchao Chen*</strong>, Guodong Long*"
-    conference_short: WWW
-    conference: "Companion Proceedings of the ACM on Web Conference <strong>(WWW)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2025."
-    pdf: "https://dl.acm.org/doi/abs/10.1145/3701716.3715864"
-    bibtex: "https://bib.yliu.me/MICCAI23.txt"
-    image: "./assets/img/tutor.png"
-
-  - title: "Taming Vision-Language Models for Foundation Models on Heterogeneous Medical Imaging Modalities"
-    authors: "Lulu Feng, <strong>Shengchao Chen</strong><sup><i class='fa-regular fa-envelope fa-xs'></i></sup>"
-    conference_short: ICMR
-    conference: "The 15th ACM International Conference on Multimedia Retrieval <strong>(ICMR)</strong> <span class='classic-tag'>[Core B/CCF-B]</span>, 2025."
-    pdf: "https://dl.acm.org/doi/abs/10.1145/3701716.3715864"
-    bibtex: "https://bib.yliu.me/MICCAI23.txt"
-    image: "./assets/img/icmr.png"
-
-  - title: "Federated Foundation Models on Heterogeneous Time Series"
-    authors: "<strong>Shengchao Chen</strong>, Guodong Long, Jing Jiang, Chengqi Zhang"
-    conference_short: AAAI
-    conference: "Thirty-Ninth AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2025."
-    pdf: "https://arxiv.org/pdf/2412.08906"
-    code: "https://github.com/shengchaochen82/FFTS"
-    bibtex: "https://bib.yliu.me/MICCAI23.txt"
-    image: "./assets/img/TSFM.png"
-
-  - title: "Personalized Adapter for Large Meteorology Model on Devices: Towards Weather Foundation Models"
-    authors: "<strong>Shengchao Chen</strong>, Guodong Long, Jing Jiang, Chengqi Zhang"
-    conference_short: NeurIPS
-    conference: "Thirty-Eighth Annual Conference on Neural Information Processing Systems <strong>(NeurIPS)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2024."
-    pdf: "https://arxiv.org/pdf/2405.20348"
-    code: "https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training"
-    bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-    image: "./assets/img/LMWeather.png"
-
-  - title: "Federated Prompt Learning for Weather Foundation Models on Devices"
-    authors: "<strong>Shengchao Chen</strong>, Guodong Long, Tao Shen, Jing Jiang, Chengqi Zhang"
-    conference_short: IJCAI
-    conference: "The 33rd International Joint Conference on Artificial Intelligence <strong>(IJCAI)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2024."
-    pdf: "https://arxiv.org/pdf/2305.14244"
-    code: "https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training"
-    bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-    image: "./assets/img/FedPoD.png"
-
-  - title: "Interpretable CNN-Multilevel Attention Transformer for Rapid Recognition of Pneumonia from Chest X-Ray Images"
-    authors: "<strong>Shengchao Chen</strong>, Sufen Ren, Guanjun Wang, Mengxing Huang, Chenyang Xue"
-    conference_short: IEEE JBHI
-    conference: "IEEE Journal of Biomedical and Health Informatics <strong>(IEEE JBHI)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2024."
-    pdf: "https://ieeexplore.ieee.org/abstract/document/10050021/"
-    code: "https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training"
-    bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-    image: "./assets/img/medical.png"
-
-  - title: "Free Lunch for Federated Remote Sensing Target Fine-Grained Classification: A Parameter-Efficient Framework"
-    authors: "<strong>Shengchao Chen</strong>, Ting Shu, Huan Zhao, Jiahao Wang, Sufen Ren, Lina Yang"
-    conference_short: KBS
-    conference: "Knowledge-Based Systems <strong>(KBS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2024."
-    pdf: "https://ieeexplore.ieee.org/abstract/document/10050021/"
-    code: "https://github.com/yaoyao-liu/class-incremental-learning/tree/main/mnemonics-training"
-    bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-    image: "./assets/img/freelunch.png"
-
-  - title: "MASK-CNN-Transformer for Real-Time Multi-Label Weather Recognition"
-    authors: "<strong>Shengchao Chen</strong>, Ting Shu, Huan Zhao, Yuan Yan Tang"
-    conference_short: KBS
-    conference: "Knowledge-Based Systems <strong>(KBS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2023."
-    pdf: "https://www.sciencedirect.com/science/article/abs/pii/S0950705123006317"
-    bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-    image: "./assets/img/mask.png"
-
-  - title: "TempEE: Temporal-Spatial Parallel Transformer for Radar Echo Extrapolation Beyond Auto-Regression"
-    authors: "<strong>Shengchao Chen</strong>, Ting Shu, Huan Zhao, Guo Zhong, Xunlai Chen"
-    conference_short: IEEE TGRS
-    conference: "IEEE Transactions on Geoscience and Remote Sensing <strong>(IEEE TGRS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2023."
-    pdf: "https://ieeexplore.ieee.org/abstract/document/10238744"
-    bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-    image: "./assets/img/tempee.png"
-
-  - title: "Prompt Federated Learning for Weather Forecasting: Toward Foundation Models on Meteorological Data"
-    authors: "<strong>Shengchao Chen</strong>, Guodong Long, Tao Shen, Jing Jiang, Chengqi Zhang"
-    conference_short: IJCAI-2023
-    conference: "The 32rd International Joint Conference on Artificial Intelligence <strong>(IJCAI)</strong> <span class='classic-tag'>[Core A*/CCF-A]</span>, 2023."
-    pdf: "https://www.ijcai.org/proceedings/2023/0393.pdf"
-    bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-    image: "./assets/img/metepfl.png"
-
-  - title: "Dynamic Multiscale Fusion Generative Adversarial Network for Radar Image Extrapolation"
-    authors: "<strong>Shengchao Chen</strong>, Ting Shu, Huan Zhao, Qilin Wan, Jincan Huang, Cailing Li"
-    conference_short: IEEE TGRS
-    conference: "IEEE Transactions on Geoscience and Remote Sensing <strong>(IEEE TGRS)</strong> <span class='classic-tag'>[JCR Q1/TOP]</span>, 2023."
-    pdf: "https://ieeexplore.ieee.org/abstract/document/9837952"
-    bibtex: "https://class-il.mpi-inf.mpg.de/mnemonics/"
-    image: "./assets/img/mask.png"

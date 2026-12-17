@@ -3,6 +3,7 @@ title: "Learning Where to Look"
 description: "Years of weather radar, satellite imagery and medical scans taught me that the important pixels are usually the fewest. Now that models can choose where to look, that old problem has turned into a question about decisions, rewards and credit. Reflections on long-horizon visual search, and what it says about agentic AI."
 tags: [agents, visual search, reinforcement learning, reflections]
 cover: learning-where-to-look.svg
+image: /assets/img/share/learning-where-to-look.png
 ---
 
 The most important pixels in an image are usually the fewest. I learned this long before I worked on agents. In weather radar, the storm cell that matters is a small bright patch in a large, mostly quiet field. In satellite imagery, the target you are asked to classify may occupy a fraction of a percent of the scene. In a chest X-ray, the sign of disease can be a faint shadow that a resized thumbnail erases completely. Across very different domains, the same pattern kept appearing: the answer was in the image, but in a part of it that was easy to miss.
@@ -38,7 +39,7 @@ The shift happened quietly. Once vision-language models could call tools in the 
     <li><span class="post-loop-name">Inspect</span><span class="post-loop-desc">Crop or zoom, and read the detail</span></li>
     <li><span class="post-loop-name">Decide</span><span class="post-loop-desc">Commit to an answer, or look again</span></li>
   </ol>
-  <p class="post-loop-return"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Repeat until one more look is no longer worth its cost</p>
+  <p class="post-loop-return"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12A7.5 7.5 0 1 1 17.3 6.7L20 9.4"/><path d="M20 4.4v5h-5"/></svg> Repeat until one more look is no longer worth its cost</p>
   <figcaption>The loop behind every visual search. Each pass ends in the same question: commit, or look again?</figcaption>
 </figure>
 

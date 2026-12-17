@@ -184,6 +184,9 @@ button:focus-visible {
 }
 
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
   margin-right: -10px;
@@ -194,6 +197,12 @@ button:focus-visible {
   cursor: pointer;
   transition-property: color, transform;
   transition-duration: 160ms;
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 17px;
+  height: 17px;
 }
 
 .theme-toggle:active {
@@ -817,9 +826,11 @@ main::before {
   font-style: italic;
 }
 
-.post-loop-return i {
+.post-loop-return svg {
+  width: 0.95em;
+  height: 0.95em;
   margin-right: 8px;
-  font-size: 0.8em;
+  vertical-align: -0.08em;
   color: var(--accent);
 }
 
