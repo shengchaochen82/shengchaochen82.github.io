@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Emberhollow</title>
+<link rel="stylesheet" href="arena.css">
+</head>
+<body>
+<canvas id="world"></canvas>
+<canvas id="over"></canvas>
+
+<section id="title">
+  <div class="sheet">
+    <header><i class="crest"></i><p class="eyebrow" data-t>Five heroes a side, one crystal to break</p><h1 data-t>Emberhollow</h1><div id="lang" role="radiogroup" aria-label="Language / 语言"><button id="full" class="desktop"></button><button data-lang="en">English</button><button data-lang="zh">中文</button></div></header>
+    <div id="picks">
+      <div id="sift"><div id="spots" role="radiogroup"></div><input id="find" type="search" autocomplete="off" spellcheck="false" aria-label="Search"></div>
+      <div id="fate" hidden><p data-t>In the Frozen Brawl fate picks your champion.</p><button id="reroll"></button></div>
+      <div id="grid" role="radiogroup"></div>
+      <p id="none" hidden data-t>Nobody found.</p>
+    </div>
+    <div id="stand"><div class="booth"><canvas id="show" width="680" height="760"></canvas></div><div id="who2"><h2></h2><p></p><q id="quote"></q></div><div id="looks" role="radiogroup"></div></div>
+    <div id="side">
+      <div id="about"></div>
+      <dl class="options">
+        <div><dt data-t>Mode</dt><dd id="maps" role="radiogroup"></dd></div>
+        <div id="roleRow"><dt data-t>Position</dt><dd id="roles" role="radiogroup"></dd></div>
+        <div><dt data-t>Difficulty</dt><dd id="levels" role="radiogroup"></dd></div>
+        <div><dt data-t>Spells</dt><dd id="spells"></dd></div>
+      </dl>
+      <button id="runeOpen"></button>
+      <button id="start" class="primary" disabled data-t>Loading…</button>
+    </div>
+    <p class="keys desktop" data-t><b>Right click</b> move and attack &nbsp; <b>A</b> range, then <b>left click</b> to attack-move &nbsp; <b>Q W E R</b> abilities, with <b>Shift</b> to learn them &nbsp; <b>D F</b> spells &nbsp; <b>1</b> potion &nbsp; <b>2</b> watchfire &nbsp; <b>4</b> lantern or glass &nbsp; <b>B</b> go home &nbsp; <b>H</b> siege horn &nbsp; <b>P</b> shop &nbsp; <b>C</b> all stats &nbsp; <b>T</b> talk &nbsp; <b>Tab</b> scores &nbsp; <b>Y</b> free camera &nbsp; <b>V</b> view &nbsp; <b>wheel</b> zoom &nbsp; <b>middle button</b> turn</p>
+    <p class="keys touch" data-t><b>Left thumb</b> moves. <b>Attack</b> hits the closest enemy. <b>Tap</b> an ability to aim automatically, or <b>drag</b> it to aim yourself.</p>
+  </div>
+</section>
+
+<div id="hud" hidden>
+  <div id="score"><div class="team" id="blues"></div><span class="blue" id="kb">0</span><span id="clock">0:00</span><span class="red" id="kr">0</span><div class="team" id="reds"></div><i class="crest"></i><div id="goals" hidden></div></div>
+  <div id="feed"></div>
+  <div id="call"><i></i><span></span><i></i></div>
+  <div id="tip"></div>
+  <div id="gifts"></div>
+  <button id="horn" hidden></button>
+  <div id="mapbox"><canvas id="map" width="480" height="480"></canvas></div>
+  <div id="bar">
+    <div id="stats"></div>
+    <div id="who"><i id="face"></i><span id="lvl">1</span></div>
+    <div id="mid">
+      <div id="flow"><b hidden></b><span hidden></span><em hidden></em></div>
+      <div id="skills"></div>
+      <div class="meter" id="hp"><i></i><s></s><b></b></div>
+      <div class="meter" id="mp"><i></i><s></s><b></b></div>
+    </div>
+    <div id="bag"><div id="items"></div><button id="shopOpen"><span id="gold">0</span> <span data-t>gold</span></button></div>
+  </div>
+  <div id="stick"><i></i></div>
+  <button id="hit" class="touch" data-t>Attack</button>
+  <button id="home" class="touch" data-t>Home</button>
+</div>
+
+<section id="shop" class="panel" hidden><header><i class="crest"></i><h2 data-t>Shop</h2><span id="purse"></span><button data-close data-t>Close</button></header><p id="shopNote"></p><div id="filters" role="radiogroup"></div><div id="wares"><div id="stock"></div><div id="detail"></div></div></section>
+<section id="runes" class="panel" hidden><header><i class="crest"></i><h2 data-t>Runes</h2><button id="runeReset" data-t>Recommended</button><button id="runeDone" class="primary" data-t>Done</button></header><div id="runeBody"></div><p id="runeNote"></p></section>
+<section id="table" class="panel" hidden></section>
+<section id="pause" class="panel" hidden><h2 data-t>Paused</h2><div class="row"><button class="primary" id="resume" data-t>Continue</button><button id="mute"></button><button id="talk"></button><button id="full2"></button><button id="camBtn"></button><button id="viewBtn"></button><button id="lang2">English / 中文</button><button id="again" data-t>New game</button><button id="leave" data-t>Leave</button></div></section>
+<button id="exit" aria-label="Menu">☰</button>
+<script type="module" src="main.js"></script>
+</body>
+</html>

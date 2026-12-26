@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Learning Where to Look | Shengchao Chen</title>
+    <meta name="description" content="Years of weather radar, satellite imagery and medical scans taught me that the important pixels are usually the fewest. Now that models can choose where to look, that old problem has turned into a question about decisions, rewards and credit. Reflections on long-horizon visual search, and what it says about agentic AI.">
+    
+    
+    <link rel="canonical" href="https://shengchaochen82.github.io/blog/learning-where-to-look/">
+    
+    
+    
+    
+<meta property="og:site_name" content="Shengchao Chen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learning Where to Look">
+<meta property="og:description" content="Years of weather radar, satellite imagery and medical scans taught me that the important pixels are usually the fewest. Now that models can choose where to look, that old problem has turned into a question about decisions, rewards and credit. Reflections on long-horizon visual search, and what it says about agentic AI.">
+<meta property="og:url" content="https://shengchaochen82.github.io/blog/learning-where-to-look/">
+<meta property="og:image" content="https://shengchaochen82.github.io/assets/img/share/learning-where-to-look.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card for “Learning Where to Look”">
+<meta name="twitter:card" content="summary_large_image">
+
+    <meta property="article:published_time" content="2026-11-04T00:00:00+11:00">
+    <meta property="article:author" content="https://shengchaochen82.github.io/">
+    <meta property="article:tag" content="agents">
+    <meta property="article:tag" content="visual search">
+    <meta property="article:tag" content="reinforcement learning">
+    <meta property="article:tag" content="reflections">
+    <meta name="author" content="Shengchao Chen">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Learning Where to Look",
+        "description": "Years of weather radar, satellite imagery and medical scans taught me that the important pixels are usually the fewest. Now that models can choose where to look, that old problem has turned into a question about decisions, rewards and credit. Reflections on long-horizon visual search, and what it says about agentic AI.",
+        "datePublished": "2026-11-04T00:00:00+11:00",
+        "dateModified": "2026-11-04T00:00:00+11:00",
+        "url": "https://shengchaochen82.github.io/blog/learning-where-to-look/",
+        "mainEntityOfPage": "https://shengchaochen82.github.io/blog/learning-where-to-look/",
+        "image": "https://shengchaochen82.github.io/assets/img/share/learning-where-to-look.png",
+        "keywords": "agents, visual search, reinforcement learning, reflections",
+        "author": { "@type": "Person", "name": "Shengchao Chen", "url": "https://shengchaochen82.github.io/" }
+      }
+    </script>
+    
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link type="application/atom+xml" rel="alternate" href="https://shengchaochen82.github.io/feed.xml" title="Shengchao Chen" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
+
+    <script>
+  try {
+    var savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+  } catch (e) {}
+</script>
+
+    <link rel="stylesheet" href="/assets/css/blog.css?v=1798295525">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"><span></span></div>
+
+    <header class="masthead">
+      <a class="masthead-brand" href="/blog/">
+        <span class="masthead-name">Shengchao Chen</span>
+        <span class="masthead-section">Blog</span>
+      </a>
+      <nav class="masthead-actions" aria-label="Site">
+        <a class="masthead-link" href="/">Homepage</a>
+        <a class="masthead-link" href="/feed.xml" title="Subscribe via RSS">RSS</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden></button>
+      </nav>
+    </header>
+
+    <main id="main">
+      
+      
+      
+      
+      
+      <article class="essay">
+        <header class="essay-head">
+          <p class="essay-strap">
+            <span class="essay-no">No. 02</span>
+            <span class="essay-strap-rule" aria-hidden="true"></span>
+            <time datetime="2026-11-04T00:00:00+11:00">November 2026</time>
+          </p>
+          <h1>Learning Where to Look</h1>
+          <p class="essay-dek">Years of weather radar, satellite imagery and medical scans taught me that the important pixels are usually the fewest. Now that models can choose where to look, that old problem has turned into a question about decisions, rewards and credit. Reflections on long-horizon visual search, and what it says about agentic AI.</p>
+          <figure class="essay-cover">
+
+
+
+<svg class="cover-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A field of dots with nested viewfinder frames closing in on a single red target" xmlns="http://www.w3.org/2000/svg">
+<rect width="1600" height="1000" fill="var(--cover-bg)"/>
+<circle cx="17" cy="17" r="2.67" fill="var(--ink)" opacity="0.55"/>
+<circle cx="51" cy="17" r="2.96" fill="var(--ink)" opacity="0.58"/>
+<circle cx="85" cy="17" r="3.05" fill="var(--ink)" opacity="0.59"/>
+<circle cx="119" cy="17" r="3.04" fill="var(--ink)" opacity="0.59"/>
+<circle cx="153" cy="17" r="3.02" fill="var(--ink)" opacity="0.59"/>
+<circle cx="187" cy="17" r="3.07" fill="var(--ink)" opacity="0.59"/>
+<circle cx="221" cy="17" r="3.18" fill="var(--ink)" opacity="0.60"/>
+<circle cx="255" cy="17" r="3.25" fill="var(--ink)" opacity="0.61"/>
+<circle cx="289" cy="17" r="3.19" fill="var(--ink)" opacity="0.60"/>
+<circle cx="323" cy="17" r="2.93" fill="var(--ink)" opacity="0.58"/>
+<circle cx="357" cy="17" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="391" cy="17" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="425" cy="17" r="1.83" fill="var(--ink)" opacity="0.44"/>
+<circle cx="459" cy="17" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="493" cy="17" r="1.77" fill="var(--ink)" opacity="0.44"/>
+<circle cx="527" cy="17" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="561" cy="17" r="2.18" fill="var(--ink)" opacity="0.49"/>
+<circle cx="595" cy="17" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="629" cy="17" r="2.27" fill="var(--ink)" opacity="0.50"/>
+<circle cx="663" cy="17" r="2.05" fill="var(--ink)" opacity="0.47"/>
+<circle cx="697" cy="17" r="1.77" fill="var(--ink)" opacity="0.43"/>
+<circle cx="731" cy="17" r="1.54" fill="var(--ink)" opacity="0.40"/>
+<circle cx="765" cy="17" r="1.41" fill="var(--ink)" opacity="0.37"/>
+<circle cx="799" cy="17" r="1.37" fill="var(--ink)" opacity="0.37"/>
+<circle cx="833" cy="17" r="1.39" fill="var(--ink)" opacity="0.37"/>
+<circle cx="867" cy="17" r="1.42" fill="var(--ink)" opacity="0.38"/>
+<circle cx="901" cy="17" r="1.41" fill="var(--ink)" opacity="0.37"/>
+<circle cx="935" cy="17" r="1.35" fill="var(--ink)" opacity="0.36"/>
+<circle cx="969" cy="17" r="1.28" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1003" cy="17" r="1.27" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1037" cy="17" r="1.36" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1071" cy="17" r="1.62" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1105" cy="17" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1139" cy="17" r="2.71" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1173" cy="17" r="3.30" fill="var(--ink)" opacity="0.62"/>
+<circle cx="1207" cy="17" r="3.67" fill="var(--ink)" opacity="0.65"/>
+<circle cx="1241" cy="17" r="3.73" fill="var(--ink)" opacity="0.66"/>
+<circle cx="1275" cy="17" r="3.54" fill="var(--ink)" opacity="0.64"/>
+<circle cx="1309" cy="17" r="3.25" fill="var(--ink)" opacity="0.61"/>
+<circle cx="1343" cy="17" r="3.00" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1377" cy="17" r="2.85" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1411" cy="17" r="2.77" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1445" cy="17" r="2.70" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1479" cy="17" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1513" cy="17" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1547" cy="17" r="1.92" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1581" cy="17" r="1.64" fill="var(--ink)" opacity="0.41"/>
+<circle cx="17" cy="51" r="2.83" fill="var(--ink)" opacity="0.57"/>
+<circle cx="51" cy="51" r="3.19" fill="var(--ink)" opacity="0.60"/>
+<circle cx="85" cy="51" r="3.27" fill="var(--ink)" opacity="0.61"/>
+<circle cx="119" cy="51" r="3.14" fill="var(--ink)" opacity="0.60"/>
+<circle cx="153" cy="51" r="2.93" fill="var(--ink)" opacity="0.58"/>
+<circle cx="187" cy="51" r="2.77" fill="var(--ink)" opacity="0.56"/>
+<circle cx="221" cy="51" r="2.71" fill="var(--ink)" opacity="0.55"/>
+<circle cx="255" cy="51" r="2.74" fill="var(--ink)" opacity="0.56"/>
+<circle cx="289" cy="51" r="2.77" fill="var(--ink)" opacity="0.56"/>
+<circle cx="323" cy="51" r="2.71" fill="var(--ink)" opacity="0.55"/>
+<circle cx="357" cy="51" r="2.52" fill="var(--ink)" opacity="0.53"/>
+<circle cx="391" cy="51" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="425" cy="51" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="459" cy="51" r="1.84" fill="var(--ink)" opacity="0.45"/>
+<circle cx="493" cy="51" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="527" cy="51" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="561" cy="51" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="51" r="2.42" fill="var(--ink)" opacity="0.52"/>
+<circle cx="629" cy="51" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="663" cy="51" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="697" cy="51" r="1.91" fill="var(--ink)" opacity="0.46"/>
+<circle cx="731" cy="51" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="765" cy="51" r="1.33" fill="var(--ink)" opacity="0.36"/>
+<circle cx="799" cy="51" r="1.22" fill="var(--ink)" opacity="0.33"/>
+<circle cx="833" cy="51" r="1.21" fill="var(--ink)" opacity="0.33"/>
+<circle cx="867" cy="51" r="1.27" fill="var(--ink)" opacity="0.35"/>
+<circle cx="901" cy="51" r="1.34" fill="var(--ink)" opacity="0.36"/>
+<circle cx="935" cy="51" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="969" cy="51" r="1.42" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1003" cy="51" r="1.44" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1037" cy="51" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1071" cy="51" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1105" cy="51" r="2.14" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1139" cy="51" r="2.70" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1173" cy="51" r="3.29" fill="var(--ink)" opacity="0.61"/>
+<circle cx="1207" cy="51" r="3.71" fill="var(--ink)" opacity="0.66"/>
+<circle cx="1241" cy="51" r="3.81" fill="var(--ink)" opacity="0.66"/>
+<circle cx="1275" cy="51" r="3.58" fill="var(--ink)" opacity="0.64"/>
+<circle cx="1309" cy="51" r="3.17" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1343" cy="51" r="2.75" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1377" cy="51" r="2.47" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1411" cy="51" r="2.34" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1445" cy="51" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1479" cy="51" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1513" cy="51" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1547" cy="51" r="2.08" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1581" cy="51" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="17" cy="85" r="2.82" fill="var(--ink)" opacity="0.57"/>
+<circle cx="51" cy="85" r="3.21" fill="var(--ink)" opacity="0.61"/>
+<circle cx="85" cy="85" r="3.31" fill="var(--ink)" opacity="0.62"/>
+<circle cx="119" cy="85" r="3.13" fill="var(--ink)" opacity="0.60"/>
+<circle cx="153" cy="85" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="187" cy="85" r="2.48" fill="var(--ink)" opacity="0.53"/>
+<circle cx="221" cy="85" r="2.29" fill="var(--ink)" opacity="0.51"/>
+<circle cx="255" cy="85" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="289" cy="85" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="323" cy="85" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="357" cy="85" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="391" cy="85" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="425" cy="85" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="459" cy="85" r="2.06" fill="var(--ink)" opacity="0.48"/>
+<circle cx="493" cy="85" r="2.00" fill="var(--ink)" opacity="0.47"/>
+<circle cx="527" cy="85" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="561" cy="85" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="85" r="2.42" fill="var(--ink)" opacity="0.52"/>
+<circle cx="629" cy="85" r="2.49" fill="var(--ink)" opacity="0.53"/>
+<circle cx="663" cy="85" r="2.35" fill="var(--ink)" opacity="0.51"/>
+<circle cx="697" cy="85" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="731" cy="85" r="1.64" fill="var(--ink)" opacity="0.41"/>
+<circle cx="765" cy="85" r="1.33" fill="var(--ink)" opacity="0.36"/>
+<circle cx="799" cy="85" r="1.16" fill="var(--ink)" opacity="0.32"/>
+<circle cx="833" cy="85" r="1.12" fill="var(--ink)" opacity="0.31"/>
+<circle cx="867" cy="85" r="1.18" fill="var(--ink)" opacity="0.32"/>
+<circle cx="901" cy="85" r="1.30" fill="var(--ink)" opacity="0.35"/>
+<circle cx="935" cy="85" r="1.47" fill="var(--ink)" opacity="0.39"/>
+<circle cx="969" cy="85" r="1.62" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1003" cy="85" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1037" cy="85" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1071" cy="85" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1105" cy="85" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1139" cy="85" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1173" cy="85" r="3.09" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1207" cy="85" r="3.48" fill="var(--ink)" opacity="0.63"/>
+<circle cx="1241" cy="85" r="3.61" fill="var(--ink)" opacity="0.65"/>
+<circle cx="1275" cy="85" r="3.42" fill="var(--ink)" opacity="0.63"/>
+<circle cx="1309" cy="85" r="3.00" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1343" cy="85" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1377" cy="85" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1411" cy="85" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1445" cy="85" r="1.98" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1479" cy="85" r="2.08" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1513" cy="85" r="2.19" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1547" cy="85" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1581" cy="85" r="2.16" fill="var(--ink)" opacity="0.49"/>
+<circle cx="17" cy="119" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="51" cy="119" r="3.01" fill="var(--ink)" opacity="0.59"/>
+<circle cx="85" cy="119" r="3.13" fill="var(--ink)" opacity="0.60"/>
+<circle cx="119" cy="119" r="2.98" fill="var(--ink)" opacity="0.58"/>
+<circle cx="153" cy="119" r="2.63" fill="var(--ink)" opacity="0.54"/>
+<circle cx="187" cy="119" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="221" cy="119" r="1.97" fill="var(--ink)" opacity="0.46"/>
+<circle cx="255" cy="119" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="289" cy="119" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="323" cy="119" r="2.13" fill="var(--ink)" opacity="0.48"/>
+<circle cx="357" cy="119" r="2.34" fill="var(--ink)" opacity="0.51"/>
+<circle cx="391" cy="119" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="425" cy="119" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="459" cy="119" r="2.35" fill="var(--ink)" opacity="0.51"/>
+<circle cx="493" cy="119" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="527" cy="119" r="2.18" fill="var(--ink)" opacity="0.49"/>
+<circle cx="561" cy="119" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="119" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="629" cy="119" r="2.40" fill="var(--ink)" opacity="0.52"/>
+<circle cx="663" cy="119" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="697" cy="119" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="731" cy="119" r="1.73" fill="var(--ink)" opacity="0.43"/>
+<circle cx="765" cy="119" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="799" cy="119" r="1.19" fill="var(--ink)" opacity="0.33"/>
+<circle cx="833" cy="119" r="1.12" fill="var(--ink)" opacity="0.31"/>
+<circle cx="867" cy="119" r="1.16" fill="var(--ink)" opacity="0.32"/>
+<circle cx="901" cy="119" r="1.31" fill="var(--ink)" opacity="0.35"/>
+<circle cx="935" cy="119" r="1.56" fill="var(--ink)" opacity="0.40"/>
+<circle cx="969" cy="119" r="1.84" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1003" cy="119" r="2.06" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1037" cy="119" r="2.18" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1071" cy="119" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1105" cy="119" r="2.34" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1139" cy="119" r="2.52" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1173" cy="119" r="2.78" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1207" cy="119" r="3.04" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1241" cy="119" r="3.17" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1275" cy="119" r="3.07" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1309" cy="119" r="2.75" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1343" cy="119" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1377" cy="119" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1411" cy="119" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1445" cy="119" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1479" cy="119" r="1.88" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1513" cy="119" r="2.11" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1547" cy="119" r="2.34" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1581" cy="119" r="2.44" fill="var(--ink)" opacity="0.52"/>
+<circle cx="17" cy="153" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="51" cy="153" r="2.66" fill="var(--ink)" opacity="0.55"/>
+<circle cx="85" cy="153" r="2.76" fill="var(--ink)" opacity="0.56"/>
+<circle cx="119" cy="153" r="2.67" fill="var(--ink)" opacity="0.55"/>
+<circle cx="153" cy="153" r="2.40" fill="var(--ink)" opacity="0.52"/>
+<circle cx="187" cy="153" r="2.05" fill="var(--ink)" opacity="0.47"/>
+<circle cx="221" cy="153" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="255" cy="153" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="289" cy="153" r="1.67" fill="var(--ink)" opacity="0.42"/>
+<circle cx="323" cy="153" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="357" cy="153" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="391" cy="153" r="2.48" fill="var(--ink)" opacity="0.53"/>
+<circle cx="425" cy="153" r="2.65" fill="var(--ink)" opacity="0.55"/>
+<circle cx="459" cy="153" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="493" cy="153" r="2.50" fill="var(--ink)" opacity="0.53"/>
+<circle cx="527" cy="153" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="561" cy="153" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="153" r="2.20" fill="var(--ink)" opacity="0.49"/>
+<circle cx="629" cy="153" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="663" cy="153" r="2.20" fill="var(--ink)" opacity="0.49"/>
+<circle cx="697" cy="153" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="731" cy="153" r="1.82" fill="var(--ink)" opacity="0.44"/>
+<circle cx="765" cy="153" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="799" cy="153" r="1.31" fill="var(--ink)" opacity="0.35"/>
+<circle cx="833" cy="153" r="1.20" fill="var(--ink)" opacity="0.33"/>
+<circle cx="867" cy="153" r="1.22" fill="var(--ink)" opacity="0.33"/>
+<circle cx="901" cy="153" r="1.38" fill="var(--ink)" opacity="0.37"/>
+<circle cx="935" cy="153" r="1.68" fill="var(--ink)" opacity="0.42"/>
+<circle cx="969" cy="153" r="2.06" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1003" cy="153" r="2.39" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1037" cy="153" r="2.55" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1071" cy="153" r="2.55" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1105" cy="153" r="2.47" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1139" cy="153" r="2.41" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1173" cy="153" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1207" cy="153" r="2.52" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1241" cy="153" r="2.60" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1275" cy="153" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1309" cy="153" r="2.42" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1343" cy="153" r="2.14" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1377" cy="153" r="1.84" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1411" cy="153" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1445" cy="153" r="1.61" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1479" cy="153" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1513" cy="153" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1547" cy="153" r="2.37" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1581" cy="153" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="17" cy="187" r="2.21" fill="var(--ink)" opacity="0.49"/>
+<circle cx="51" cy="187" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="85" cy="187" r="2.30" fill="var(--ink)" opacity="0.51"/>
+<circle cx="119" cy="187" r="2.27" fill="var(--ink)" opacity="0.50"/>
+<circle cx="153" cy="187" r="2.13" fill="var(--ink)" opacity="0.48"/>
+<circle cx="187" cy="187" r="1.89" fill="var(--ink)" opacity="0.45"/>
+<circle cx="221" cy="187" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="255" cy="187" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="289" cy="187" r="1.52" fill="var(--ink)" opacity="0.39"/>
+<circle cx="323" cy="187" r="1.68" fill="var(--ink)" opacity="0.42"/>
+<circle cx="357" cy="187" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="391" cy="187" r="2.40" fill="var(--ink)" opacity="0.52"/>
+<circle cx="425" cy="187" r="2.72" fill="var(--ink)" opacity="0.56"/>
+<circle cx="459" cy="187" r="2.84" fill="var(--ink)" opacity="0.57"/>
+<circle cx="493" cy="187" r="2.73" fill="var(--ink)" opacity="0.56"/>
+<circle cx="527" cy="187" r="2.48" fill="var(--ink)" opacity="0.53"/>
+<circle cx="561" cy="187" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="187" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="629" cy="187" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="663" cy="187" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="697" cy="187" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="731" cy="187" r="1.90" fill="var(--ink)" opacity="0.45"/>
+<circle cx="765" cy="187" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="799" cy="187" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="833" cy="187" r="1.41" fill="var(--ink)" opacity="0.37"/>
+<circle cx="867" cy="187" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="901" cy="187" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="935" cy="187" r="1.83" fill="var(--ink)" opacity="0.44"/>
+<circle cx="969" cy="187" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1003" cy="187" r="2.63" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1037" cy="187" r="2.84" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1071" cy="187" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1105" cy="187" r="2.58" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1139" cy="187" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1173" cy="187" r="2.11" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1207" cy="187" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1241" cy="187" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1275" cy="187" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1309" cy="187" r="2.05" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1343" cy="187" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1377" cy="187" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1411" cy="187" r="1.64" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1445" cy="187" r="1.60" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1479" cy="187" r="1.70" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1513" cy="187" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1547" cy="187" r="2.34" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1581" cy="187" r="2.71" fill="var(--ink)" opacity="0.55"/>
+<circle cx="17" cy="221" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="51" cy="221" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="85" cy="221" r="1.84" fill="var(--ink)" opacity="0.45"/>
+<circle cx="119" cy="221" r="1.86" fill="var(--ink)" opacity="0.45"/>
+<circle cx="153" cy="221" r="1.84" fill="var(--ink)" opacity="0.44"/>
+<circle cx="187" cy="221" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="221" cy="221" r="1.61" fill="var(--ink)" opacity="0.41"/>
+<circle cx="255" cy="221" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="289" cy="221" r="1.48" fill="var(--ink)" opacity="0.39"/>
+<circle cx="323" cy="221" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="357" cy="221" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="391" cy="221" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="425" cy="221" r="2.65" fill="var(--ink)" opacity="0.55"/>
+<circle cx="459" cy="221" r="2.88" fill="var(--ink)" opacity="0.57"/>
+<circle cx="493" cy="221" r="2.85" fill="var(--ink)" opacity="0.57"/>
+<circle cx="527" cy="221" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="561" cy="221" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="221" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="629" cy="221" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="663" cy="221" r="1.83" fill="var(--ink)" opacity="0.44"/>
+<circle cx="697" cy="221" r="1.89" fill="var(--ink)" opacity="0.45"/>
+<circle cx="731" cy="221" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="765" cy="221" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="799" cy="221" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="833" cy="221" r="1.77" fill="var(--ink)" opacity="0.44"/>
+<circle cx="867" cy="221" r="1.73" fill="var(--ink)" opacity="0.43"/>
+<circle cx="901" cy="221" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="935" cy="221" r="2.04" fill="var(--ink)" opacity="0.47"/>
+<circle cx="969" cy="221" r="2.39" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1003" cy="221" r="2.75" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1037" cy="221" r="2.97" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1071" cy="221" r="2.91" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1105" cy="221" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1139" cy="221" r="2.21" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1173" cy="221" r="1.86" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1207" cy="221" r="1.64" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1241" cy="221" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1275" cy="221" r="1.61" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1309" cy="221" r="1.70" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1343" cy="221" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1377" cy="221" r="1.75" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1411" cy="221" r="1.71" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1445" cy="221" r="1.68" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1479" cy="221" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1513" cy="221" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1547" cy="221" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1581" cy="221" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="17" cy="255" r="1.84" fill="var(--ink)" opacity="0.45"/>
+<circle cx="51" cy="255" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="85" cy="255" r="1.49" fill="var(--ink)" opacity="0.39"/>
+<circle cx="119" cy="255" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="153" cy="255" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="187" cy="255" r="1.61" fill="var(--ink)" opacity="0.41"/>
+<circle cx="221" cy="255" r="1.60" fill="var(--ink)" opacity="0.41"/>
+<circle cx="255" cy="255" r="1.56" fill="var(--ink)" opacity="0.40"/>
+<circle cx="289" cy="255" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="323" cy="255" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="357" cy="255" r="1.77" fill="var(--ink)" opacity="0.44"/>
+<circle cx="391" cy="255" r="2.08" fill="var(--ink)" opacity="0.48"/>
+<circle cx="425" cy="255" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="459" cy="255" r="2.74" fill="var(--ink)" opacity="0.56"/>
+<circle cx="493" cy="255" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="527" cy="255" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="561" cy="255" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="255" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="629" cy="255" r="1.75" fill="var(--ink)" opacity="0.43"/>
+<circle cx="663" cy="255" r="1.71" fill="var(--ink)" opacity="0.43"/>
+<circle cx="697" cy="255" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="731" cy="255" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="765" cy="255" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="799" cy="255" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="833" cy="255" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="867" cy="255" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="901" cy="255" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="935" cy="255" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="969" cy="255" r="2.51" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1003" cy="255" r="2.75" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1037" cy="255" r="2.90" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1071" cy="255" r="2.85" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1105" cy="255" r="2.55" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1139" cy="255" r="2.10" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1173" cy="255" r="1.68" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1207" cy="255" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1241" cy="255" r="1.28" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1275" cy="255" r="1.30" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1309" cy="255" r="1.41" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1343" cy="255" r="1.58" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1377" cy="255" r="1.73" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1411" cy="255" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1445" cy="255" r="1.83" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1479" cy="255" r="1.86" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1513" cy="255" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1547" cy="255" r="2.18" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1581" cy="255" r="2.47" fill="var(--ink)" opacity="0.53"/>
+<circle cx="17" cy="289" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="51" cy="289" r="1.43" fill="var(--ink)" opacity="0.38"/>
+<circle cx="85" cy="289" r="1.28" fill="var(--ink)" opacity="0.35"/>
+<circle cx="119" cy="289" r="1.27" fill="var(--ink)" opacity="0.35"/>
+<circle cx="153" cy="289" r="1.36" fill="var(--ink)" opacity="0.36"/>
+<circle cx="187" cy="289" r="1.49" fill="var(--ink)" opacity="0.39"/>
+<circle cx="221" cy="289" r="1.61" fill="var(--ink)" opacity="0.41"/>
+<circle cx="255" cy="289" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="289" cy="289" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="323" cy="289" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="357" cy="289" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="391" cy="289" r="1.92" fill="var(--ink)" opacity="0.46"/>
+<circle cx="425" cy="289" r="2.18" fill="var(--ink)" opacity="0.49"/>
+<circle cx="459" cy="289" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="493" cy="289" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="527" cy="289" r="2.52" fill="var(--ink)" opacity="0.53"/>
+<circle cx="561" cy="289" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="289" r="1.98" fill="var(--ink)" opacity="0.46"/>
+<circle cx="629" cy="289" r="1.75" fill="var(--ink)" opacity="0.43"/>
+<circle cx="663" cy="289" r="1.68" fill="var(--ink)" opacity="0.42"/>
+<circle cx="697" cy="289" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="731" cy="289" r="2.04" fill="var(--ink)" opacity="0.47"/>
+<circle cx="765" cy="289" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="799" cy="289" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="833" cy="289" r="2.84" fill="var(--ink)" opacity="0.57"/>
+<circle cx="867" cy="289" r="2.83" fill="var(--ink)" opacity="0.57"/>
+<circle cx="901" cy="289" r="2.73" fill="var(--ink)" opacity="0.56"/>
+<circle cx="935" cy="289" r="2.63" fill="var(--ink)" opacity="0.54"/>
+<circle cx="969" cy="289" r="2.60" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1003" cy="289" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1037" cy="289" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1071" cy="289" r="2.61" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1105" cy="289" r="2.37" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1139" cy="289" r="1.98" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1173" cy="289" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1207" cy="289" r="1.28" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1241" cy="289" r="1.14" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1275" cy="289" r="1.13" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1309" cy="289" r="1.23" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1343" cy="289" r="1.43" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1377" cy="289" r="1.69" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1411" cy="289" r="1.90" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1445" cy="289" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1479" cy="289" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1513" cy="289" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1547" cy="289" r="2.10" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1581" cy="289" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="17" cy="323" r="1.73" fill="var(--ink)" opacity="0.43"/>
+<circle cx="51" cy="323" r="1.37" fill="var(--ink)" opacity="0.37"/>
+<circle cx="85" cy="323" r="1.19" fill="var(--ink)" opacity="0.33"/>
+<circle cx="119" cy="323" r="1.15" fill="var(--ink)" opacity="0.32"/>
+<circle cx="153" cy="323" r="1.23" fill="var(--ink)" opacity="0.34"/>
+<circle cx="187" cy="323" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="221" cy="323" r="1.61" fill="var(--ink)" opacity="0.41"/>
+<circle cx="255" cy="323" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="289" cy="323" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="323" cy="323" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="357" cy="323" r="1.75" fill="var(--ink)" opacity="0.43"/>
+<circle cx="391" cy="323" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="425" cy="323" r="1.90" fill="var(--ink)" opacity="0.45"/>
+<circle cx="459" cy="323" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="493" cy="323" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="527" cy="323" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="561" cy="323" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="323" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="629" cy="323" r="1.84" fill="var(--ink)" opacity="0.45"/>
+<circle cx="663" cy="323" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="697" cy="323" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="731" cy="323" r="2.13" fill="var(--ink)" opacity="0.48"/>
+<circle cx="765" cy="323" r="2.56" fill="var(--ink)" opacity="0.54"/>
+<circle cx="799" cy="323" r="3.02" fill="var(--ink)" opacity="0.59"/>
+<circle cx="833" cy="323" r="3.34" fill="var(--ink)" opacity="0.62"/>
+<circle cx="867" cy="323" r="3.41" fill="var(--ink)" opacity="0.63"/>
+<circle cx="901" cy="323" r="3.25" fill="var(--ink)" opacity="0.61"/>
+<circle cx="935" cy="323" r="2.96" fill="var(--ink)" opacity="0.58"/>
+<circle cx="969" cy="323" r="2.69" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1003" cy="323" r="2.50" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1037" cy="323" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1071" cy="323" r="2.27" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1105" cy="323" r="2.10" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1139" cy="323" r="1.82" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1173" cy="323" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1207" cy="323" r="1.24" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1241" cy="323" r="1.10" fill="var(--ink)" opacity="0.30"/>
+<circle cx="1275" cy="323" r="1.07" fill="var(--ink)" opacity="0.29"/>
+<circle cx="1309" cy="323" r="1.14" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1343" cy="323" r="1.33" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1377" cy="323" r="1.64" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1411" cy="323" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1445" cy="323" r="2.15" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1479" cy="323" r="2.19" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1513" cy="323" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1547" cy="323" r="2.06" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1581" cy="323" r="2.06" fill="var(--ink)" opacity="0.48"/>
+<circle cx="17" cy="357" r="1.73" fill="var(--ink)" opacity="0.43"/>
+<circle cx="51" cy="357" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="85" cy="357" r="1.20" fill="var(--ink)" opacity="0.33"/>
+<circle cx="119" cy="357" r="1.13" fill="var(--ink)" opacity="0.31"/>
+<circle cx="153" cy="357" r="1.18" fill="var(--ink)" opacity="0.33"/>
+<circle cx="187" cy="357" r="1.35" fill="var(--ink)" opacity="0.36"/>
+<circle cx="221" cy="357" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="255" cy="357" r="1.83" fill="var(--ink)" opacity="0.44"/>
+<circle cx="289" cy="357" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="323" cy="357" r="1.91" fill="var(--ink)" opacity="0.46"/>
+<circle cx="357" cy="357" r="1.80" fill="var(--ink)" opacity="0.44"/>
+<circle cx="391" cy="357" r="1.70" fill="var(--ink)" opacity="0.42"/>
+<circle cx="425" cy="357" r="1.67" fill="var(--ink)" opacity="0.42"/>
+<circle cx="459" cy="357" r="1.75" fill="var(--ink)" opacity="0.43"/>
+<circle cx="493" cy="357" r="1.90" fill="var(--ink)" opacity="0.45"/>
+<circle cx="527" cy="357" r="2.05" fill="var(--ink)" opacity="0.47"/>
+<circle cx="561" cy="357" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="595" cy="357" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="629" cy="357" r="2.00" fill="var(--ink)" opacity="0.47"/>
+<circle cx="663" cy="357" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="697" cy="357" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="731" cy="357" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="765" cy="357" r="2.72" fill="var(--ink)" opacity="0.55"/>
+<circle cx="799" cy="357" r="3.24" fill="var(--ink)" opacity="0.61"/>
+<circle cx="833" cy="357" r="3.68" fill="var(--ink)" opacity="0.65"/>
+<circle cx="867" cy="357" r="3.84" fill="var(--ink)" opacity="0.67"/>
+<circle cx="901" cy="357" r="3.66" fill="var(--ink)" opacity="0.65"/>
+<circle cx="935" cy="357" r="3.25" fill="var(--ink)" opacity="0.61"/>
+<circle cx="969" cy="357" r="2.76" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1003" cy="357" r="2.35" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1037" cy="357" r="2.08" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1071" cy="357" r="1.92" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1105" cy="357" r="1.80" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1139" cy="357" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1173" cy="357" r="1.47" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1207" cy="357" r="1.28" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1241" cy="357" r="1.14" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1275" cy="357" r="1.09" fill="var(--ink)" opacity="0.30"/>
+<circle cx="1309" cy="357" r="1.13" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1343" cy="357" r="1.29" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1377" cy="357" r="1.58" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1411" cy="357" r="1.93" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1445" cy="357" r="2.20" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1479" cy="357" r="2.29" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1513" cy="357" r="2.20" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1547" cy="357" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1581" cy="357" r="1.90" fill="var(--ink)" opacity="0.45"/>
+<circle cx="17" cy="391" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="51" cy="391" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="85" cy="391" r="1.30" fill="var(--ink)" opacity="0.35"/>
+<circle cx="119" cy="391" r="1.20" fill="var(--ink)" opacity="0.33"/>
+<circle cx="153" cy="391" r="1.21" fill="var(--ink)" opacity="0.33"/>
+<circle cx="187" cy="391" r="1.34" fill="var(--ink)" opacity="0.36"/>
+<circle cx="221" cy="391" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="255" cy="391" r="1.84" fill="var(--ink)" opacity="0.44"/>
+<circle cx="289" cy="391" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="323" cy="391" r="2.00" fill="var(--ink)" opacity="0.47"/>
+<circle cx="357" cy="391" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="391" cy="391" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="425" cy="391" r="1.52" fill="var(--ink)" opacity="0.39"/>
+<circle cx="459" cy="391" r="1.49" fill="var(--ink)" opacity="0.39"/>
+<circle cx="493" cy="391" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="527" cy="391" r="1.77" fill="var(--ink)" opacity="0.43"/>
+<circle cx="561" cy="391" r="1.98" fill="var(--ink)" opacity="0.46"/>
+<circle cx="595" cy="391" r="2.14" fill="var(--ink)" opacity="0.49"/>
+<circle cx="629" cy="391" r="2.21" fill="var(--ink)" opacity="0.50"/>
+<circle cx="663" cy="391" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="697" cy="391" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="731" cy="391" r="2.51" fill="var(--ink)" opacity="0.53"/>
+<circle cx="765" cy="391" r="2.86" fill="var(--ink)" opacity="0.57"/>
+<circle cx="799" cy="391" r="3.34" fill="var(--ink)" opacity="0.62"/>
+<circle cx="833" cy="391" r="3.78" fill="var(--ink)" opacity="0.66"/>
+<circle cx="867" cy="391" r="4.00" fill="var(--ink)" opacity="0.68"/>
+<circle cx="901" cy="391" r="3.87" fill="var(--ink)" opacity="0.67"/>
+<circle cx="935" cy="391" r="3.41" fill="var(--ink)" opacity="0.63"/>
+<circle cx="969" cy="391" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1003" cy="391" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1037" cy="391" r="1.84" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1071" cy="391" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1105" cy="391" r="1.54" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1139" cy="391" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1173" cy="391" r="1.45" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1207" cy="391" r="1.36" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1241" cy="391" r="1.26" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1275" cy="391" r="1.20" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1309" cy="391" r="1.20" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1343" cy="391" r="1.31" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1377" cy="391" r="1.54" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1411" cy="391" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1445" cy="391" r="2.14" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1479" cy="391" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1513" cy="391" r="2.21" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1547" cy="391" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1581" cy="391" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="17" cy="425" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="51" cy="425" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="85" cy="425" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="119" cy="425" r="1.38" fill="var(--ink)" opacity="0.37"/>
+<circle cx="153" cy="425" r="1.34" fill="var(--ink)" opacity="0.36"/>
+<circle cx="187" cy="425" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="221" cy="425" r="1.56" fill="var(--ink)" opacity="0.40"/>
+<circle cx="255" cy="425" r="1.79" fill="var(--ink)" opacity="0.44"/>
+<circle cx="289" cy="425" r="1.98" fill="var(--ink)" opacity="0.46"/>
+<circle cx="323" cy="425" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="357" cy="425" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="391" cy="425" r="1.64" fill="var(--ink)" opacity="0.42"/>
+<circle cx="425" cy="425" r="1.44" fill="var(--ink)" opacity="0.38"/>
+<circle cx="459" cy="425" r="1.35" fill="var(--ink)" opacity="0.36"/>
+<circle cx="493" cy="425" r="1.38" fill="var(--ink)" opacity="0.37"/>
+<circle cx="527" cy="425" r="1.55" fill="var(--ink)" opacity="0.40"/>
+<circle cx="561" cy="425" r="1.83" fill="var(--ink)" opacity="0.44"/>
+<circle cx="595" cy="425" r="2.15" fill="var(--ink)" opacity="0.49"/>
+<circle cx="629" cy="425" r="2.41" fill="var(--ink)" opacity="0.52"/>
+<circle cx="663" cy="425" r="2.58" fill="var(--ink)" opacity="0.54"/>
+<circle cx="697" cy="425" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="731" cy="425" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="765" cy="425" r="3.01" fill="var(--ink)" opacity="0.59"/>
+<circle cx="799" cy="425" r="3.32" fill="var(--ink)" opacity="0.62"/>
+<circle cx="833" cy="425" r="3.66" fill="var(--ink)" opacity="0.65"/>
+<circle cx="867" cy="425" r="3.86" fill="var(--ink)" opacity="0.67"/>
+<circle cx="901" cy="425" r="3.79" fill="var(--ink)" opacity="0.66"/>
+<circle cx="935" cy="425" r="3.39" fill="var(--ink)" opacity="0.62"/>
+<circle cx="969" cy="425" r="2.78" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1003" cy="425" r="2.16" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1037" cy="425" r="1.70" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1071" cy="425" r="1.45" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1105" cy="425" r="1.37" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1139" cy="425" r="1.39" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1173" cy="425" r="1.45" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1207" cy="425" r="1.49" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1241" cy="425" r="1.47" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1275" cy="425" r="1.41" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1309" cy="425" r="1.37" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1343" cy="425" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1377" cy="425" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1411" cy="425" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1445" cy="425" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1479" cy="425" r="2.15" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1513" cy="425" r="2.14" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1547" cy="425" r="1.98" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1581" cy="425" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="17" cy="459" r="1.80" fill="var(--ink)" opacity="0.44"/>
+<circle cx="51" cy="459" r="1.84" fill="var(--ink)" opacity="0.44"/>
+<circle cx="85" cy="459" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="119" cy="459" r="1.67" fill="var(--ink)" opacity="0.42"/>
+<circle cx="153" cy="459" r="1.56" fill="var(--ink)" opacity="0.40"/>
+<circle cx="187" cy="459" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="221" cy="459" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="255" cy="459" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="289" cy="459" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="323" cy="459" r="1.93" fill="var(--ink)" opacity="0.46"/>
+<circle cx="357" cy="459" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="391" cy="459" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="425" cy="459" r="1.44" fill="var(--ink)" opacity="0.38"/>
+<circle cx="459" cy="459" r="1.30" fill="var(--ink)" opacity="0.35"/>
+<circle cx="493" cy="459" r="1.28" fill="var(--ink)" opacity="0.35"/>
+<circle cx="527" cy="459" r="1.41" fill="var(--ink)" opacity="0.38"/>
+<circle cx="561" cy="459" r="1.71" fill="var(--ink)" opacity="0.43"/>
+<circle cx="595" cy="459" r="2.13" fill="var(--ink)" opacity="0.48"/>
+<circle cx="629" cy="459" r="2.57" fill="var(--ink)" opacity="0.54"/>
+<circle cx="663" cy="459" r="2.89" fill="var(--ink)" opacity="0.57"/>
+<circle cx="697" cy="459" r="3.05" fill="var(--ink)" opacity="0.59"/>
+<circle cx="731" cy="459" r="3.10" fill="var(--ink)" opacity="0.60"/>
+<circle cx="765" cy="459" r="3.13" fill="var(--ink)" opacity="0.60"/>
+<circle cx="799" cy="459" r="3.22" fill="var(--ink)" opacity="0.61"/>
+<circle cx="833" cy="459" r="3.36" fill="var(--ink)" opacity="0.62"/>
+<circle cx="867" cy="459" r="3.48" fill="var(--ink)" opacity="0.63"/>
+<circle cx="901" cy="459" r="3.44" fill="var(--ink)" opacity="0.63"/>
+<circle cx="935" cy="459" r="3.16" fill="var(--ink)" opacity="0.60"/>
+<circle cx="969" cy="459" r="2.67" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1003" cy="459" r="2.11" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1037" cy="459" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1071" cy="459" r="1.39" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1105" cy="459" r="1.29" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1139" cy="459" r="1.34" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1173" cy="459" r="1.47" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1207" cy="459" r="1.62" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1241" cy="459" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1275" cy="459" r="1.71" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1309" cy="459" r="1.64" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1343" cy="459" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1377" cy="459" r="1.56" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1411" cy="459" r="1.64" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1445" cy="459" r="1.79" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1479" cy="459" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1513" cy="459" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1547" cy="459" r="1.92" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1581" cy="459" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="17" cy="493" r="1.82" fill="var(--ink)" opacity="0.44"/>
+<circle cx="51" cy="493" r="2.00" fill="var(--ink)" opacity="0.47"/>
+<circle cx="85" cy="493" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="119" cy="493" r="2.04" fill="var(--ink)" opacity="0.47"/>
+<circle cx="153" cy="493" r="1.89" fill="var(--ink)" opacity="0.45"/>
+<circle cx="187" cy="493" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="221" cy="493" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="255" cy="493" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="289" cy="493" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="323" cy="493" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="357" cy="493" r="1.77" fill="var(--ink)" opacity="0.43"/>
+<circle cx="391" cy="493" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="425" cy="493" r="1.48" fill="var(--ink)" opacity="0.39"/>
+<circle cx="459" cy="493" r="1.34" fill="var(--ink)" opacity="0.36"/>
+<circle cx="493" cy="493" r="1.29" fill="var(--ink)" opacity="0.35"/>
+<circle cx="527" cy="493" r="1.38" fill="var(--ink)" opacity="0.37"/>
+<circle cx="561" cy="493" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="595" cy="493" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="629" cy="493" r="2.63" fill="var(--ink)" opacity="0.55"/>
+<circle cx="663" cy="493" r="3.09" fill="var(--ink)" opacity="0.59"/>
+<circle cx="697" cy="493" r="3.33" fill="var(--ink)" opacity="0.62"/>
+<circle cx="731" cy="493" r="3.34" fill="var(--ink)" opacity="0.62"/>
+<circle cx="765" cy="493" r="3.21" fill="var(--ink)" opacity="0.61"/>
+<circle cx="799" cy="493" r="3.07" fill="var(--ink)" opacity="0.59"/>
+<circle cx="833" cy="493" r="2.98" fill="var(--ink)" opacity="0.58"/>
+<circle cx="867" cy="493" r="2.96" fill="var(--ink)" opacity="0.58"/>
+<circle cx="901" cy="493" r="2.93" fill="var(--ink)" opacity="0.58"/>
+<circle cx="935" cy="493" r="2.78" fill="var(--ink)" opacity="0.56"/>
+<circle cx="969" cy="493" r="2.48" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1003" cy="493" r="2.08" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1037" cy="493" r="1.69" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1071" cy="493" r="1.42" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1105" cy="493" r="1.32" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1139" cy="493" r="1.36" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1173" cy="493" r="1.52" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1207" cy="493" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1241" cy="493" r="1.98" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1275" cy="493" r="2.05" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1309" cy="493" r="1.97" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1343" cy="493" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1377" cy="493" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1411" cy="493" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1445" cy="493" r="1.61" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1479" cy="493" r="1.70" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1513" cy="493" r="1.80" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1547" cy="493" r="1.83" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1581" cy="493" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="17" cy="527" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="51" cy="527" r="2.13" fill="var(--ink)" opacity="0.49"/>
+<circle cx="85" cy="527" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="119" cy="527" r="2.40" fill="var(--ink)" opacity="0.52"/>
+<circle cx="153" cy="527" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="187" cy="527" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="221" cy="527" r="1.77" fill="var(--ink)" opacity="0.44"/>
+<circle cx="255" cy="527" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="289" cy="527" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="323" cy="527" r="1.62" fill="var(--ink)" opacity="0.41"/>
+<circle cx="357" cy="527" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="391" cy="527" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="425" cy="527" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="459" cy="527" r="1.47" fill="var(--ink)" opacity="0.38"/>
+<circle cx="493" cy="527" r="1.41" fill="var(--ink)" opacity="0.37"/>
+<circle cx="527" cy="527" r="1.46" fill="var(--ink)" opacity="0.38"/>
+<circle cx="561" cy="527" r="1.67" fill="var(--ink)" opacity="0.42"/>
+<circle cx="595" cy="527" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="629" cy="527" r="2.60" fill="var(--ink)" opacity="0.54"/>
+<circle cx="663" cy="527" r="3.11" fill="var(--ink)" opacity="0.60"/>
+<circle cx="697" cy="527" r="3.42" fill="var(--ink)" opacity="0.63"/>
+<circle cx="731" cy="527" r="3.43" fill="var(--ink)" opacity="0.63"/>
+<circle cx="765" cy="527" r="3.20" fill="var(--ink)" opacity="0.61"/>
+<circle cx="799" cy="527" r="2.87" fill="var(--ink)" opacity="0.57"/>
+<circle cx="833" cy="527" r="2.60" fill="var(--ink)" opacity="0.54"/>
+<circle cx="867" cy="527" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="901" cy="527" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="935" cy="527" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="969" cy="527" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1003" cy="527" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1037" cy="527" r="1.79" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1071" cy="527" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1105" cy="527" r="1.45" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1139" cy="527" r="1.47" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1173" cy="527" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1207" cy="527" r="1.90" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1241" cy="527" r="2.18" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1275" cy="527" r="2.35" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1309" cy="527" r="2.30" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1343" cy="527" r="2.08" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1377" cy="527" r="1.80" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1411" cy="527" r="1.58" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1445" cy="527" r="1.49" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1479" cy="527" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1513" cy="527" r="1.60" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1547" cy="527" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1581" cy="527" r="1.80" fill="var(--ink)" opacity="0.44"/>
+<circle cx="17" cy="561" r="1.91" fill="var(--ink)" opacity="0.45"/>
+<circle cx="51" cy="561" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="85" cy="561" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="119" cy="561" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="153" cy="561" r="2.58" fill="var(--ink)" opacity="0.54"/>
+<circle cx="187" cy="561" r="2.29" fill="var(--ink)" opacity="0.51"/>
+<circle cx="221" cy="561" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="255" cy="561" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="289" cy="561" r="1.52" fill="var(--ink)" opacity="0.39"/>
+<circle cx="323" cy="561" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="357" cy="561" r="1.55" fill="var(--ink)" opacity="0.40"/>
+<circle cx="391" cy="561" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="425" cy="561" r="1.68" fill="var(--ink)" opacity="0.42"/>
+<circle cx="459" cy="561" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="493" cy="561" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="527" cy="561" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="561" cy="561" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="595" cy="561" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="629" cy="561" r="2.50" fill="var(--ink)" opacity="0.53"/>
+<circle cx="663" cy="561" r="2.96" fill="var(--ink)" opacity="0.58"/>
+<circle cx="697" cy="561" r="3.28" fill="var(--ink)" opacity="0.61"/>
+<circle cx="731" cy="561" r="3.31" fill="var(--ink)" opacity="0.62"/>
+<circle cx="765" cy="561" r="3.06" fill="var(--ink)" opacity="0.59"/>
+<circle cx="799" cy="561" r="2.65" fill="var(--ink)" opacity="0.55"/>
+<circle cx="833" cy="561" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="867" cy="561" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="901" cy="561" r="1.88" fill="var(--ink)" opacity="0.45"/>
+<circle cx="935" cy="561" r="1.89" fill="var(--ink)" opacity="0.45"/>
+<circle cx="969" cy="561" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1003" cy="561" r="1.97" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1037" cy="561" r="1.91" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1071" cy="561" r="1.80" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1105" cy="561" r="1.71" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1139" cy="561" r="1.70" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1173" cy="561" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1207" cy="561" r="2.04" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1241" cy="561" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1275" cy="561" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1309" cy="561" r="2.54" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1343" cy="561" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1377" cy="561" r="1.97" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1411" cy="561" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1445" cy="561" r="1.45" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1479" cy="561" r="1.39" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1513" cy="561" r="1.46" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1547" cy="561" r="1.62" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1581" cy="561" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="17" cy="595" r="2.02" fill="var(--ink)" opacity="0.47"/>
+<circle cx="51" cy="595" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="85" cy="595" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="119" cy="595" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="153" cy="595" r="2.79" fill="var(--ink)" opacity="0.56"/>
+<circle cx="187" cy="595" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="221" cy="595" r="2.13" fill="var(--ink)" opacity="0.49"/>
+<circle cx="255" cy="595" r="1.76" fill="var(--ink)" opacity="0.43"/>
+<circle cx="289" cy="595" r="1.52" fill="var(--ink)" opacity="0.39"/>
+<circle cx="323" cy="595" r="1.44" fill="var(--ink)" opacity="0.38"/>
+<circle cx="357" cy="595" r="1.49" fill="var(--ink)" opacity="0.39"/>
+<circle cx="391" cy="595" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="425" cy="595" r="1.79" fill="var(--ink)" opacity="0.44"/>
+<circle cx="459" cy="595" r="1.91" fill="var(--ink)" opacity="0.45"/>
+<circle cx="493" cy="595" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="527" cy="595" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="561" cy="595" r="1.98" fill="var(--ink)" opacity="0.46"/>
+<circle cx="595" cy="595" r="2.11" fill="var(--ink)" opacity="0.48"/>
+<circle cx="629" cy="595" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="663" cy="595" r="2.67" fill="var(--ink)" opacity="0.55"/>
+<circle cx="697" cy="595" r="2.93" fill="var(--ink)" opacity="0.58"/>
+<circle cx="731" cy="595" r="2.98" fill="var(--ink)" opacity="0.58"/>
+<circle cx="765" cy="595" r="2.78" fill="var(--ink)" opacity="0.56"/>
+<circle cx="799" cy="595" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="833" cy="595" r="1.97" fill="var(--ink)" opacity="0.46"/>
+<circle cx="867" cy="595" r="1.67" fill="var(--ink)" opacity="0.42"/>
+<circle cx="901" cy="595" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="935" cy="595" r="1.55" fill="var(--ink)" opacity="0.40"/>
+<circle cx="969" cy="595" r="1.69" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1003" cy="595" r="1.89" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1037" cy="595" r="2.04" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1071" cy="595" r="2.10" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1105" cy="595" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1139" cy="595" r="2.04" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1173" cy="595" r="2.06" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1207" cy="595" r="2.19" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1241" cy="595" r="2.39" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1275" cy="595" r="2.58" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1309" cy="595" r="2.63" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1343" cy="595" r="2.48" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1377" cy="595" r="2.15" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1411" cy="595" r="1.77" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1445" cy="595" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1479" cy="595" r="1.37" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1513" cy="595" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1547" cy="595" r="1.56" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1581" cy="595" r="1.81" fill="var(--ink)" opacity="0.44"/>
+<circle cx="17" cy="629" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="51" cy="629" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="85" cy="629" r="2.55" fill="var(--ink)" opacity="0.54"/>
+<circle cx="119" cy="629" r="2.76" fill="var(--ink)" opacity="0.56"/>
+<circle cx="153" cy="629" r="2.83" fill="var(--ink)" opacity="0.57"/>
+<circle cx="187" cy="629" r="2.66" fill="var(--ink)" opacity="0.55"/>
+<circle cx="221" cy="629" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="255" cy="629" r="1.92" fill="var(--ink)" opacity="0.46"/>
+<circle cx="289" cy="629" r="1.62" fill="var(--ink)" opacity="0.41"/>
+<circle cx="323" cy="629" r="1.48" fill="var(--ink)" opacity="0.39"/>
+<circle cx="357" cy="629" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="391" cy="629" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="425" cy="629" r="1.91" fill="var(--ink)" opacity="0.46"/>
+<circle cx="459" cy="629" r="2.16" fill="var(--ink)" opacity="0.49"/>
+<circle cx="493" cy="629" r="2.30" fill="var(--ink)" opacity="0.51"/>
+<circle cx="527" cy="629" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="561" cy="629" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="595" cy="629" r="2.19" fill="var(--ink)" opacity="0.49"/>
+<circle cx="629" cy="629" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="663" cy="629" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="697" cy="629" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="731" cy="629" r="2.50" fill="var(--ink)" opacity="0.53"/>
+<circle cx="765" cy="629" r="2.37" fill="var(--ink)" opacity="0.52"/>
+<circle cx="799" cy="629" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="833" cy="629" r="1.75" fill="var(--ink)" opacity="0.43"/>
+<circle cx="867" cy="629" r="1.47" fill="var(--ink)" opacity="0.39"/>
+<circle cx="901" cy="629" r="1.34" fill="var(--ink)" opacity="0.36"/>
+<circle cx="935" cy="629" r="1.35" fill="var(--ink)" opacity="0.36"/>
+<circle cx="969" cy="629" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1003" cy="629" r="1.80" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1037" cy="629" r="2.13" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1071" cy="629" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1105" cy="629" r="2.48" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1139" cy="629" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1173" cy="629" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1207" cy="629" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1241" cy="629" r="2.42" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1275" cy="629" r="2.52" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1309" cy="629" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1343" cy="629" r="2.52" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1377" cy="629" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1411" cy="629" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1445" cy="629" r="1.64" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1479" cy="629" r="1.46" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1513" cy="629" r="1.43" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1547" cy="629" r="1.56" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1581" cy="629" r="1.83" fill="var(--ink)" opacity="0.44"/>
+<circle cx="17" cy="663" r="2.37" fill="var(--ink)" opacity="0.51"/>
+<circle cx="51" cy="663" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="85" cy="663" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="119" cy="663" r="2.60" fill="var(--ink)" opacity="0.54"/>
+<circle cx="153" cy="663" r="2.71" fill="var(--ink)" opacity="0.55"/>
+<circle cx="187" cy="663" r="2.67" fill="var(--ink)" opacity="0.55"/>
+<circle cx="221" cy="663" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="255" cy="663" r="2.13" fill="var(--ink)" opacity="0.48"/>
+<circle cx="289" cy="663" r="1.82" fill="var(--ink)" opacity="0.44"/>
+<circle cx="323" cy="663" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="357" cy="663" r="1.61" fill="var(--ink)" opacity="0.41"/>
+<circle cx="391" cy="663" r="1.75" fill="var(--ink)" opacity="0.43"/>
+<circle cx="425" cy="663" r="2.04" fill="var(--ink)" opacity="0.47"/>
+<circle cx="459" cy="663" r="2.37" fill="var(--ink)" opacity="0.52"/>
+<circle cx="493" cy="663" r="2.61" fill="var(--ink)" opacity="0.54"/>
+<circle cx="527" cy="663" r="2.66" fill="var(--ink)" opacity="0.55"/>
+<circle cx="561" cy="663" r="2.52" fill="var(--ink)" opacity="0.53"/>
+<circle cx="595" cy="663" r="2.29" fill="var(--ink)" opacity="0.51"/>
+<circle cx="629" cy="663" r="2.10" fill="var(--ink)" opacity="0.48"/>
+<circle cx="663" cy="663" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="697" cy="663" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="731" cy="663" r="1.97" fill="var(--ink)" opacity="0.46"/>
+<circle cx="765" cy="663" r="1.92" fill="var(--ink)" opacity="0.46"/>
+<circle cx="799" cy="663" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="833" cy="663" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="867" cy="663" r="1.38" fill="var(--ink)" opacity="0.37"/>
+<circle cx="901" cy="663" r="1.26" fill="var(--ink)" opacity="0.34"/>
+<circle cx="935" cy="663" r="1.27" fill="var(--ink)" opacity="0.35"/>
+<circle cx="969" cy="663" r="1.42" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1003" cy="663" r="1.74" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1037" cy="663" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1071" cy="663" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1105" cy="663" r="2.84" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1139" cy="663" r="2.86" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1173" cy="663" r="2.72" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1207" cy="663" r="2.55" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1241" cy="663" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1275" cy="663" r="2.41" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1309" cy="663" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1343" cy="663" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1377" cy="663" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1411" cy="663" r="2.14" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1445" cy="663" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1479" cy="663" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1513" cy="663" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1547" cy="663" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1581" cy="663" r="1.87" fill="var(--ink)" opacity="0.45"/>
+<circle cx="17" cy="697" r="2.56" fill="var(--ink)" opacity="0.54"/>
+<circle cx="51" cy="697" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="85" cy="697" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="119" cy="697" r="2.39" fill="var(--ink)" opacity="0.52"/>
+<circle cx="153" cy="697" r="2.49" fill="var(--ink)" opacity="0.53"/>
+<circle cx="187" cy="697" r="2.56" fill="var(--ink)" opacity="0.54"/>
+<circle cx="221" cy="697" r="2.52" fill="var(--ink)" opacity="0.53"/>
+<circle cx="255" cy="697" r="2.35" fill="var(--ink)" opacity="0.51"/>
+<circle cx="289" cy="697" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="323" cy="697" r="1.92" fill="var(--ink)" opacity="0.46"/>
+<circle cx="357" cy="697" r="1.84" fill="var(--ink)" opacity="0.45"/>
+<circle cx="391" cy="697" r="1.93" fill="var(--ink)" opacity="0.46"/>
+<circle cx="425" cy="697" r="2.18" fill="var(--ink)" opacity="0.49"/>
+<circle cx="459" cy="697" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="493" cy="697" r="2.81" fill="var(--ink)" opacity="0.57"/>
+<circle cx="527" cy="697" r="2.90" fill="var(--ink)" opacity="0.57"/>
+<circle cx="561" cy="697" r="2.73" fill="var(--ink)" opacity="0.56"/>
+<circle cx="595" cy="697" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="629" cy="697" r="2.00" fill="var(--ink)" opacity="0.47"/>
+<circle cx="663" cy="697" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="697" cy="697" r="1.56" fill="var(--ink)" opacity="0.40"/>
+<circle cx="731" cy="697" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="765" cy="697" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="799" cy="697" r="1.50" fill="var(--ink)" opacity="0.39"/>
+<circle cx="833" cy="697" r="1.44" fill="var(--ink)" opacity="0.38"/>
+<circle cx="867" cy="697" r="1.35" fill="var(--ink)" opacity="0.36"/>
+<circle cx="901" cy="697" r="1.28" fill="var(--ink)" opacity="0.35"/>
+<circle cx="935" cy="697" r="1.29" fill="var(--ink)" opacity="0.35"/>
+<circle cx="969" cy="697" r="1.42" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1003" cy="697" r="1.71" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1037" cy="697" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1071" cy="697" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1105" cy="697" r="3.05" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1139" cy="697" r="3.16" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1173" cy="697" r="3.02" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1207" cy="697" r="2.73" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1241" cy="697" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1275" cy="697" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1309" cy="697" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1343" cy="697" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1377" cy="697" r="2.37" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1411" cy="697" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1445" cy="697" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1479" cy="697" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1513" cy="697" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1547" cy="697" r="1.84" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1581" cy="697" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="17" cy="731" r="2.71" fill="var(--ink)" opacity="0.55"/>
+<circle cx="51" cy="731" r="2.48" fill="var(--ink)" opacity="0.53"/>
+<circle cx="85" cy="731" r="2.29" fill="var(--ink)" opacity="0.50"/>
+<circle cx="119" cy="731" r="2.20" fill="var(--ink)" opacity="0.49"/>
+<circle cx="153" cy="731" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="187" cy="731" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="221" cy="731" r="2.51" fill="var(--ink)" opacity="0.53"/>
+<circle cx="255" cy="731" r="2.54" fill="var(--ink)" opacity="0.54"/>
+<circle cx="289" cy="731" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="323" cy="731" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="357" cy="731" r="2.21" fill="var(--ink)" opacity="0.50"/>
+<circle cx="391" cy="731" r="2.21" fill="var(--ink)" opacity="0.50"/>
+<circle cx="425" cy="731" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="459" cy="731" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="493" cy="731" r="2.87" fill="var(--ink)" opacity="0.57"/>
+<circle cx="527" cy="731" r="2.96" fill="var(--ink)" opacity="0.58"/>
+<circle cx="561" cy="731" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="595" cy="731" r="2.41" fill="var(--ink)" opacity="0.52"/>
+<circle cx="629" cy="731" r="1.93" fill="var(--ink)" opacity="0.46"/>
+<circle cx="663" cy="731" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="697" cy="731" r="1.30" fill="var(--ink)" opacity="0.35"/>
+<circle cx="731" cy="731" r="1.21" fill="var(--ink)" opacity="0.33"/>
+<circle cx="765" cy="731" r="1.21" fill="var(--ink)" opacity="0.33"/>
+<circle cx="799" cy="731" r="1.27" fill="var(--ink)" opacity="0.35"/>
+<circle cx="833" cy="731" r="1.33" fill="var(--ink)" opacity="0.36"/>
+<circle cx="867" cy="731" r="1.37" fill="var(--ink)" opacity="0.37"/>
+<circle cx="901" cy="731" r="1.38" fill="var(--ink)" opacity="0.37"/>
+<circle cx="935" cy="731" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="969" cy="731" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1003" cy="731" r="1.75" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1037" cy="731" r="2.15" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1071" cy="731" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1105" cy="731" r="3.07" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1139" cy="731" r="3.27" fill="var(--ink)" opacity="0.61"/>
+<circle cx="1173" cy="731" r="3.18" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1207" cy="731" r="2.87" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1241" cy="731" r="2.51" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1275" cy="731" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1309" cy="731" r="2.15" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1343" cy="731" r="2.20" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1377" cy="731" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1411" cy="731" r="2.46" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1445" cy="731" r="2.49" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1479" cy="731" r="2.40" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1513" cy="731" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1547" cy="731" r="2.13" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1581" cy="731" r="2.11" fill="var(--ink)" opacity="0.48"/>
+<circle cx="17" cy="765" r="2.75" fill="var(--ink)" opacity="0.56"/>
+<circle cx="51" cy="765" r="2.51" fill="var(--ink)" opacity="0.53"/>
+<circle cx="85" cy="765" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="119" cy="765" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="153" cy="765" r="2.06" fill="var(--ink)" opacity="0.48"/>
+<circle cx="187" cy="765" r="2.20" fill="var(--ink)" opacity="0.49"/>
+<circle cx="221" cy="765" r="2.44" fill="var(--ink)" opacity="0.52"/>
+<circle cx="255" cy="765" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="289" cy="765" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="323" cy="765" r="2.79" fill="var(--ink)" opacity="0.56"/>
+<circle cx="357" cy="765" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="391" cy="765" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="425" cy="765" r="2.57" fill="var(--ink)" opacity="0.54"/>
+<circle cx="459" cy="765" r="2.66" fill="var(--ink)" opacity="0.55"/>
+<circle cx="493" cy="765" r="2.79" fill="var(--ink)" opacity="0.56"/>
+<circle cx="527" cy="765" r="2.84" fill="var(--ink)" opacity="0.57"/>
+<circle cx="561" cy="765" r="2.70" fill="var(--ink)" opacity="0.55"/>
+<circle cx="595" cy="765" r="2.34" fill="var(--ink)" opacity="0.51"/>
+<circle cx="629" cy="765" r="1.86" fill="var(--ink)" opacity="0.45"/>
+<circle cx="663" cy="765" r="1.43" fill="var(--ink)" opacity="0.38"/>
+<circle cx="697" cy="765" r="1.16" fill="var(--ink)" opacity="0.32"/>
+<circle cx="731" cy="765" r="1.06" fill="var(--ink)" opacity="0.29"/>
+<circle cx="765" cy="765" r="1.06" fill="var(--ink)" opacity="0.29"/>
+<circle cx="799" cy="765" r="1.13" fill="var(--ink)" opacity="0.31"/>
+<circle cx="833" cy="765" r="1.26" fill="var(--ink)" opacity="0.34"/>
+<circle cx="867" cy="765" r="1.41" fill="var(--ink)" opacity="0.37"/>
+<circle cx="901" cy="765" r="1.52" fill="var(--ink)" opacity="0.40"/>
+<circle cx="935" cy="765" r="1.60" fill="var(--ink)" opacity="0.41"/>
+<circle cx="969" cy="765" r="1.69" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1003" cy="765" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1037" cy="765" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1071" cy="765" r="2.50" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1105" cy="765" r="2.90" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1139" cy="765" r="3.16" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1173" cy="765" r="3.17" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1207" cy="765" r="2.93" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1241" cy="765" r="2.57" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1275" cy="765" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1309" cy="765" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1343" cy="765" r="2.11" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1377" cy="765" r="2.29" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1411" cy="765" r="2.55" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1445" cy="765" r="2.75" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1479" cy="765" r="2.81" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1513" cy="765" r="2.70" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1547" cy="765" r="2.50" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1581" cy="765" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="17" cy="799" r="2.65" fill="var(--ink)" opacity="0.55"/>
+<circle cx="51" cy="799" r="2.49" fill="var(--ink)" opacity="0.53"/>
+<circle cx="85" cy="799" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="119" cy="799" r="2.02" fill="var(--ink)" opacity="0.47"/>
+<circle cx="153" cy="799" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="187" cy="799" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="221" cy="799" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="255" cy="799" r="2.74" fill="var(--ink)" opacity="0.56"/>
+<circle cx="289" cy="799" r="3.07" fill="var(--ink)" opacity="0.59"/>
+<circle cx="323" cy="799" r="3.23" fill="var(--ink)" opacity="0.61"/>
+<circle cx="357" cy="799" r="3.18" fill="var(--ink)" opacity="0.60"/>
+<circle cx="391" cy="799" r="3.00" fill="var(--ink)" opacity="0.59"/>
+<circle cx="425" cy="799" r="2.81" fill="var(--ink)" opacity="0.57"/>
+<circle cx="459" cy="799" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="493" cy="799" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="527" cy="799" r="2.58" fill="var(--ink)" opacity="0.54"/>
+<circle cx="561" cy="799" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="595" cy="799" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="629" cy="799" r="1.77" fill="var(--ink)" opacity="0.44"/>
+<circle cx="663" cy="799" r="1.38" fill="var(--ink)" opacity="0.37"/>
+<circle cx="697" cy="799" r="1.12" fill="var(--ink)" opacity="0.31"/>
+<circle cx="731" cy="799" r="1.02" fill="var(--ink)" opacity="0.27"/>
+<circle cx="765" cy="799" r="1.01" fill="var(--ink)" opacity="0.26"/>
+<circle cx="799" cy="799" r="1.06" fill="var(--ink)" opacity="0.29"/>
+<circle cx="833" cy="799" r="1.22" fill="var(--ink)" opacity="0.33"/>
+<circle cx="867" cy="799" r="1.46" fill="var(--ink)" opacity="0.38"/>
+<circle cx="901" cy="799" r="1.70" fill="var(--ink)" opacity="0.42"/>
+<circle cx="935" cy="799" r="1.86" fill="var(--ink)" opacity="0.45"/>
+<circle cx="969" cy="799" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1003" cy="799" r="2.00" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1037" cy="799" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1071" cy="799" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1105" cy="799" r="2.61" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1139" cy="799" r="2.86" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1173" cy="799" r="2.97" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1207" cy="799" r="2.88" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1241" cy="799" r="2.61" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1275" cy="799" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1309" cy="799" r="2.13" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1343" cy="799" r="2.11" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1377" cy="799" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1411" cy="799" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1445" cy="799" r="2.93" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1479" cy="799" r="3.14" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1513" cy="799" r="3.12" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1547" cy="799" r="2.87" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1581" cy="799" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="17" cy="833" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="51" cy="833" r="2.39" fill="var(--ink)" opacity="0.52"/>
+<circle cx="85" cy="833" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="119" cy="833" r="2.04" fill="var(--ink)" opacity="0.47"/>
+<circle cx="153" cy="833" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="187" cy="833" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="221" cy="833" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="255" cy="833" r="2.74" fill="var(--ink)" opacity="0.56"/>
+<circle cx="289" cy="833" r="3.21" fill="var(--ink)" opacity="0.61"/>
+<circle cx="323" cy="833" r="3.53" fill="var(--ink)" opacity="0.64"/>
+<circle cx="357" cy="833" r="3.58" fill="var(--ink)" opacity="0.64"/>
+<circle cx="391" cy="833" r="3.38" fill="var(--ink)" opacity="0.62"/>
+<circle cx="425" cy="833" r="3.03" fill="var(--ink)" opacity="0.59"/>
+<circle cx="459" cy="833" r="2.68" fill="var(--ink)" opacity="0.55"/>
+<circle cx="493" cy="833" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="527" cy="833" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="561" cy="833" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="595" cy="833" r="1.93" fill="var(--ink)" opacity="0.46"/>
+<circle cx="629" cy="833" r="1.68" fill="var(--ink)" opacity="0.42"/>
+<circle cx="663" cy="833" r="1.38" fill="var(--ink)" opacity="0.37"/>
+<circle cx="697" cy="833" r="1.15" fill="var(--ink)" opacity="0.32"/>
+<circle cx="731" cy="833" r="1.04" fill="var(--ink)" opacity="0.28"/>
+<circle cx="765" cy="833" r="1.02" fill="var(--ink)" opacity="0.27"/>
+<circle cx="799" cy="833" r="1.06" fill="var(--ink)" opacity="0.29"/>
+<circle cx="833" cy="833" r="1.22" fill="var(--ink)" opacity="0.33"/>
+<circle cx="867" cy="833" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="901" cy="833" r="1.85" fill="var(--ink)" opacity="0.45"/>
+<circle cx="935" cy="833" r="2.10" fill="var(--ink)" opacity="0.48"/>
+<circle cx="969" cy="833" r="2.20" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1003" cy="833" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1037" cy="833" r="2.13" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1071" cy="833" r="2.15" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1105" cy="833" r="2.28" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1139" cy="833" r="2.47" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1173" cy="833" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1207" cy="833" r="2.70" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1241" cy="833" r="2.61" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1275" cy="833" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1309" cy="833" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1343" cy="833" r="2.21" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1377" cy="833" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1411" cy="833" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1445" cy="833" r="3.00" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1479" cy="833" r="3.31" fill="var(--ink)" opacity="0.62"/>
+<circle cx="1513" cy="833" r="3.38" fill="var(--ink)" opacity="0.62"/>
+<circle cx="1547" cy="833" r="3.16" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1581" cy="833" r="2.73" fill="var(--ink)" opacity="0.56"/>
+<circle cx="17" cy="867" r="2.14" fill="var(--ink)" opacity="0.49"/>
+<circle cx="51" cy="867" r="2.23" fill="var(--ink)" opacity="0.50"/>
+<circle cx="85" cy="867" r="2.21" fill="var(--ink)" opacity="0.50"/>
+<circle cx="119" cy="867" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="153" cy="867" r="2.05" fill="var(--ink)" opacity="0.47"/>
+<circle cx="187" cy="867" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="221" cy="867" r="2.31" fill="var(--ink)" opacity="0.51"/>
+<circle cx="255" cy="867" r="2.71" fill="var(--ink)" opacity="0.55"/>
+<circle cx="289" cy="867" r="3.20" fill="var(--ink)" opacity="0.61"/>
+<circle cx="323" cy="867" r="3.62" fill="var(--ink)" opacity="0.65"/>
+<circle cx="357" cy="867" r="3.78" fill="var(--ink)" opacity="0.66"/>
+<circle cx="391" cy="867" r="3.60" fill="var(--ink)" opacity="0.65"/>
+<circle cx="425" cy="867" r="3.18" fill="var(--ink)" opacity="0.60"/>
+<circle cx="459" cy="867" r="2.67" fill="var(--ink)" opacity="0.55"/>
+<circle cx="493" cy="867" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="527" cy="867" r="1.95" fill="var(--ink)" opacity="0.46"/>
+<circle cx="561" cy="867" r="1.79" fill="var(--ink)" opacity="0.44"/>
+<circle cx="595" cy="867" r="1.69" fill="var(--ink)" opacity="0.42"/>
+<circle cx="629" cy="867" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="663" cy="867" r="1.41" fill="var(--ink)" opacity="0.38"/>
+<circle cx="697" cy="867" r="1.25" fill="var(--ink)" opacity="0.34"/>
+<circle cx="731" cy="867" r="1.13" fill="var(--ink)" opacity="0.31"/>
+<circle cx="765" cy="867" r="1.09" fill="var(--ink)" opacity="0.30"/>
+<circle cx="799" cy="867" r="1.12" fill="var(--ink)" opacity="0.31"/>
+<circle cx="833" cy="867" r="1.28" fill="var(--ink)" opacity="0.35"/>
+<circle cx="867" cy="867" r="1.58" fill="var(--ink)" opacity="0.40"/>
+<circle cx="901" cy="867" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="935" cy="867" r="2.27" fill="var(--ink)" opacity="0.50"/>
+<circle cx="969" cy="867" r="2.40" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1003" cy="867" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1037" cy="867" r="2.16" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1071" cy="867" r="2.02" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1105" cy="867" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1139" cy="867" r="2.08" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1173" cy="867" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1207" cy="867" r="2.44" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1241" cy="867" r="2.55" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1275" cy="867" r="2.54" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1309" cy="867" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1343" cy="867" r="2.39" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1377" cy="867" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1411" cy="867" r="2.65" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1445" cy="867" r="2.97" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1479" cy="867" r="3.29" fill="var(--ink)" opacity="0.61"/>
+<circle cx="1513" cy="867" r="3.43" fill="var(--ink)" opacity="0.63"/>
+<circle cx="1547" cy="867" r="3.27" fill="var(--ink)" opacity="0.61"/>
+<circle cx="1581" cy="867" r="2.83" fill="var(--ink)" opacity="0.57"/>
+<circle cx="17" cy="901" r="1.84" fill="var(--ink)" opacity="0.44"/>
+<circle cx="51" cy="901" r="2.03" fill="var(--ink)" opacity="0.47"/>
+<circle cx="85" cy="901" r="2.17" fill="var(--ink)" opacity="0.49"/>
+<circle cx="119" cy="901" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="153" cy="901" r="2.22" fill="var(--ink)" opacity="0.50"/>
+<circle cx="187" cy="901" r="2.24" fill="var(--ink)" opacity="0.50"/>
+<circle cx="221" cy="901" r="2.38" fill="var(--ink)" opacity="0.52"/>
+<circle cx="255" cy="901" r="2.67" fill="var(--ink)" opacity="0.55"/>
+<circle cx="289" cy="901" r="3.08" fill="var(--ink)" opacity="0.59"/>
+<circle cx="323" cy="901" r="3.48" fill="var(--ink)" opacity="0.63"/>
+<circle cx="357" cy="901" r="3.70" fill="var(--ink)" opacity="0.66"/>
+<circle cx="391" cy="901" r="3.60" fill="var(--ink)" opacity="0.65"/>
+<circle cx="425" cy="901" r="3.19" fill="var(--ink)" opacity="0.61"/>
+<circle cx="459" cy="901" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="493" cy="901" r="2.10" fill="var(--ink)" opacity="0.48"/>
+<circle cx="527" cy="901" r="1.73" fill="var(--ink)" opacity="0.43"/>
+<circle cx="561" cy="901" r="1.54" fill="var(--ink)" opacity="0.40"/>
+<circle cx="595" cy="901" r="1.48" fill="var(--ink)" opacity="0.39"/>
+<circle cx="629" cy="901" r="1.47" fill="var(--ink)" opacity="0.39"/>
+<circle cx="663" cy="901" r="1.46" fill="var(--ink)" opacity="0.38"/>
+<circle cx="697" cy="901" r="1.42" fill="var(--ink)" opacity="0.38"/>
+<circle cx="731" cy="901" r="1.34" fill="var(--ink)" opacity="0.36"/>
+<circle cx="765" cy="901" r="1.29" fill="var(--ink)" opacity="0.35"/>
+<circle cx="799" cy="901" r="1.30" fill="var(--ink)" opacity="0.35"/>
+<circle cx="833" cy="901" r="1.42" fill="var(--ink)" opacity="0.38"/>
+<circle cx="867" cy="901" r="1.67" fill="var(--ink)" opacity="0.42"/>
+<circle cx="901" cy="901" r="2.01" fill="var(--ink)" opacity="0.47"/>
+<circle cx="935" cy="901" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="969" cy="901" r="2.48" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1003" cy="901" r="2.41" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1037" cy="901" r="2.19" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1071" cy="901" r="1.94" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1105" cy="901" r="1.78" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1139" cy="901" r="1.77" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1173" cy="901" r="1.91" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1207" cy="901" r="2.16" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1241" cy="901" r="2.42" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1275" cy="901" r="2.60" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1309" cy="901" r="2.66" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1343" cy="901" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1377" cy="901" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1411" cy="901" r="2.69" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1445" cy="901" r="2.87" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1479" cy="901" r="3.09" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1513" cy="901" r="3.23" fill="var(--ink)" opacity="0.61"/>
+<circle cx="1547" cy="901" r="3.15" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1581" cy="901" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="17" cy="935" r="1.59" fill="var(--ink)" opacity="0.41"/>
+<circle cx="51" cy="935" r="1.82" fill="var(--ink)" opacity="0.44"/>
+<circle cx="85" cy="935" r="2.09" fill="var(--ink)" opacity="0.48"/>
+<circle cx="119" cy="935" r="2.30" fill="var(--ink)" opacity="0.51"/>
+<circle cx="153" cy="935" r="2.41" fill="var(--ink)" opacity="0.52"/>
+<circle cx="187" cy="935" r="2.45" fill="var(--ink)" opacity="0.52"/>
+<circle cx="221" cy="935" r="2.50" fill="var(--ink)" opacity="0.53"/>
+<circle cx="255" cy="935" r="2.63" fill="var(--ink)" opacity="0.55"/>
+<circle cx="289" cy="935" r="2.88" fill="var(--ink)" opacity="0.57"/>
+<circle cx="323" cy="935" r="3.17" fill="var(--ink)" opacity="0.60"/>
+<circle cx="357" cy="935" r="3.37" fill="var(--ink)" opacity="0.62"/>
+<circle cx="391" cy="935" r="3.35" fill="var(--ink)" opacity="0.62"/>
+<circle cx="425" cy="935" r="3.04" fill="var(--ink)" opacity="0.59"/>
+<circle cx="459" cy="935" r="2.53" fill="var(--ink)" opacity="0.53"/>
+<circle cx="493" cy="935" r="2.00" fill="var(--ink)" opacity="0.47"/>
+<circle cx="527" cy="935" r="1.60" fill="var(--ink)" opacity="0.41"/>
+<circle cx="561" cy="935" r="1.40" fill="var(--ink)" opacity="0.37"/>
+<circle cx="595" cy="935" r="1.35" fill="var(--ink)" opacity="0.36"/>
+<circle cx="629" cy="935" r="1.42" fill="var(--ink)" opacity="0.38"/>
+<circle cx="663" cy="935" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="697" cy="935" r="1.63" fill="var(--ink)" opacity="0.41"/>
+<circle cx="731" cy="935" r="1.67" fill="var(--ink)" opacity="0.42"/>
+<circle cx="765" cy="935" r="1.65" fill="var(--ink)" opacity="0.42"/>
+<circle cx="799" cy="935" r="1.62" fill="var(--ink)" opacity="0.41"/>
+<circle cx="833" cy="935" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="867" cy="935" r="1.79" fill="var(--ink)" opacity="0.44"/>
+<circle cx="901" cy="935" r="2.02" fill="var(--ink)" opacity="0.47"/>
+<circle cx="935" cy="935" r="2.27" fill="var(--ink)" opacity="0.50"/>
+<circle cx="969" cy="935" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1003" cy="935" r="2.39" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1037" cy="935" r="2.18" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1071" cy="935" r="1.89" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1105" cy="935" r="1.67" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1139" cy="935" r="1.58" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1173" cy="935" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1207" cy="935" r="1.90" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1241" cy="935" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1275" cy="935" r="2.59" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1309" cy="935" r="2.81" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1343" cy="935" r="2.87" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1377" cy="935" r="2.81" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1411" cy="935" r="2.74" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1445" cy="935" r="2.73" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1479" cy="935" r="2.80" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1513" cy="935" r="2.87" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1547" cy="935" r="2.84" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1581" cy="935" r="2.62" fill="var(--ink)" opacity="0.54"/>
+<circle cx="17" cy="969" r="1.45" fill="var(--ink)" opacity="0.38"/>
+<circle cx="51" cy="969" r="1.66" fill="var(--ink)" opacity="0.42"/>
+<circle cx="85" cy="969" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="119" cy="969" r="2.33" fill="var(--ink)" opacity="0.51"/>
+<circle cx="153" cy="969" r="2.57" fill="var(--ink)" opacity="0.54"/>
+<circle cx="187" cy="969" r="2.66" fill="var(--ink)" opacity="0.55"/>
+<circle cx="221" cy="969" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="255" cy="969" r="2.61" fill="var(--ink)" opacity="0.54"/>
+<circle cx="289" cy="969" r="2.64" fill="var(--ink)" opacity="0.55"/>
+<circle cx="323" cy="969" r="2.75" fill="var(--ink)" opacity="0.56"/>
+<circle cx="357" cy="969" r="2.87" fill="var(--ink)" opacity="0.57"/>
+<circle cx="391" cy="969" r="2.89" fill="var(--ink)" opacity="0.57"/>
+<circle cx="425" cy="969" r="2.72" fill="var(--ink)" opacity="0.56"/>
+<circle cx="459" cy="969" r="2.36" fill="var(--ink)" opacity="0.51"/>
+<circle cx="493" cy="969" r="1.93" fill="var(--ink)" opacity="0.46"/>
+<circle cx="527" cy="969" r="1.57" fill="var(--ink)" opacity="0.40"/>
+<circle cx="561" cy="969" r="1.36" fill="var(--ink)" opacity="0.37"/>
+<circle cx="595" cy="969" r="1.32" fill="var(--ink)" opacity="0.36"/>
+<circle cx="629" cy="969" r="1.41" fill="var(--ink)" opacity="0.38"/>
+<circle cx="663" cy="969" r="1.62" fill="var(--ink)" opacity="0.41"/>
+<circle cx="697" cy="969" r="1.88" fill="var(--ink)" opacity="0.45"/>
+<circle cx="731" cy="969" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="765" cy="969" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="799" cy="969" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="833" cy="969" r="1.99" fill="var(--ink)" opacity="0.47"/>
+<circle cx="867" cy="969" r="1.96" fill="var(--ink)" opacity="0.46"/>
+<circle cx="901" cy="969" r="2.02" fill="var(--ink)" opacity="0.47"/>
+<circle cx="935" cy="969" r="2.14" fill="var(--ink)" opacity="0.49"/>
+<circle cx="969" cy="969" r="2.25" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1003" cy="969" r="2.26" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1037" cy="969" r="2.12" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1071" cy="969" r="1.88" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1105" cy="969" r="1.64" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1139" cy="969" r="1.51" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1173" cy="969" r="1.53" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1207" cy="969" r="1.72" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1241" cy="969" r="2.07" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1275" cy="969" r="2.49" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1309" cy="969" r="2.85" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1343" cy="969" r="3.01" fill="var(--ink)" opacity="0.59"/>
+<circle cx="1377" cy="969" r="2.95" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1411" cy="969" r="2.77" fill="var(--ink)" opacity="0.56"/>
+<circle cx="1445" cy="969" r="2.58" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1479" cy="969" r="2.47" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1513" cy="969" r="2.43" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1547" cy="969" r="2.41" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1581" cy="969" r="2.32" fill="var(--ink)" opacity="0.51"/>
+<rect x="1100" y="548" width="166" height="130" fill="var(--cover-bg)"/>
+<circle cx="1107" cy="555" r="1.7" fill="var(--ink)" opacity="0.30"/>
+<circle cx="1120" cy="555" r="1.7" fill="var(--ink)" opacity="0.32"/>
+<circle cx="1133" cy="555" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1146" cy="555" r="1.7" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1159" cy="555" r="1.7" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1172" cy="555" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1185" cy="555" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1198" cy="555" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1211" cy="555" r="1.7" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1224" cy="555" r="1.7" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1237" cy="555" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1250" cy="555" r="1.7" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1263" cy="555" r="1.7" fill="var(--ink)" opacity="0.30"/>
+<circle cx="1107" cy="568" r="1.7" fill="var(--ink)" opacity="0.32"/>
+<circle cx="1120" cy="568" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1133" cy="568" r="1.7" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1146" cy="568" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1159" cy="568" r="1.7" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1172" cy="568" r="1.7" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1185" cy="568" r="1.7" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1198" cy="568" r="1.7" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1211" cy="568" r="1.7" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1224" cy="568" r="1.7" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1237" cy="568" r="1.7" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1250" cy="568" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1263" cy="568" r="1.7" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1107" cy="581" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1120" cy="581" r="1.7" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1133" cy="581" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1146" cy="581" r="1.7" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1159" cy="581" r="1.7" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1172" cy="581" r="1.7" fill="var(--ink)" opacity="0.49"/>
+<circle cx="1185" cy="581" r="1.7" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1198" cy="581" r="1.7" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1211" cy="581" r="1.7" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1224" cy="581" r="1.7" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1237" cy="581" r="1.7" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1250" cy="581" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1263" cy="581" r="1.7" fill="var(--ink)" opacity="0.32"/>
+<circle cx="1107" cy="594" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1120" cy="594" r="1.7" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1133" cy="594" r="1.7" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1146" cy="594" r="1.7" fill="var(--ink)" opacity="0.46"/>
+<circle cx="1159" cy="594" r="1.7" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1172" cy="594" r="1.7" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1185" cy="594" r="1.7" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1198" cy="594" r="1.7" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1211" cy="594" r="1.7" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1224" cy="594" r="1.7" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1237" cy="594" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1250" cy="594" r="1.7" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1263" cy="594" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1107" cy="607" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1120" cy="607" r="1.7" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1133" cy="607" r="1.7" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1146" cy="607" r="1.7" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1159" cy="607" r="1.7" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1172" cy="607" r="1.7" fill="var(--ink)" opacity="0.61"/>
+<circle cx="1185" cy="607" r="1.7" fill="var(--ink)" opacity="0.65"/>
+<circle cx="1198" cy="607" r="1.7" fill="var(--ink)" opacity="0.58"/>
+<circle cx="1211" cy="607" r="1.7" fill="var(--ink)" opacity="0.51"/>
+<circle cx="1224" cy="607" r="1.7" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1237" cy="607" r="1.7" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1250" cy="607" r="1.7" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1263" cy="607" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1107" cy="620" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1120" cy="620" r="1.7" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1133" cy="620" r="1.7" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1146" cy="620" r="1.7" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1159" cy="620" r="1.7" fill="var(--ink)" opacity="0.53"/>
+<circle cx="1172" cy="620" r="1.7" fill="var(--ink)" opacity="0.60"/>
+<circle cx="1185" cy="620" r="1.7" fill="var(--ink)" opacity="0.63"/>
+<circle cx="1198" cy="620" r="1.7" fill="var(--ink)" opacity="0.57"/>
+<circle cx="1211" cy="620" r="1.7" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1224" cy="620" r="1.7" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1237" cy="620" r="1.7" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1250" cy="620" r="1.7" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1263" cy="620" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1107" cy="633" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1120" cy="633" r="1.7" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1133" cy="633" r="1.7" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1146" cy="633" r="1.7" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1159" cy="633" r="1.7" fill="var(--ink)" opacity="0.50"/>
+<circle cx="1172" cy="633" r="1.7" fill="var(--ink)" opacity="0.54"/>
+<circle cx="1185" cy="633" r="1.7" fill="var(--ink)" opacity="0.55"/>
+<circle cx="1198" cy="633" r="1.7" fill="var(--ink)" opacity="0.52"/>
+<circle cx="1211" cy="633" r="1.7" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1224" cy="633" r="1.7" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1237" cy="633" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1250" cy="633" r="1.7" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1263" cy="633" r="1.7" fill="var(--ink)" opacity="0.32"/>
+<circle cx="1107" cy="646" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1120" cy="646" r="1.7" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1133" cy="646" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1146" cy="646" r="1.7" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1159" cy="646" r="1.7" fill="var(--ink)" opacity="0.45"/>
+<circle cx="1172" cy="646" r="1.7" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1185" cy="646" r="1.7" fill="var(--ink)" opacity="0.48"/>
+<circle cx="1198" cy="646" r="1.7" fill="var(--ink)" opacity="0.47"/>
+<circle cx="1211" cy="646" r="1.7" fill="var(--ink)" opacity="0.44"/>
+<circle cx="1224" cy="646" r="1.7" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1237" cy="646" r="1.7" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1250" cy="646" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1263" cy="646" r="1.7" fill="var(--ink)" opacity="0.32"/>
+<circle cx="1107" cy="659" r="1.7" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1120" cy="659" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1133" cy="659" r="1.7" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1146" cy="659" r="1.7" fill="var(--ink)" opacity="0.39"/>
+<circle cx="1159" cy="659" r="1.7" fill="var(--ink)" opacity="0.41"/>
+<circle cx="1172" cy="659" r="1.7" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1185" cy="659" r="1.7" fill="var(--ink)" opacity="0.43"/>
+<circle cx="1198" cy="659" r="1.7" fill="var(--ink)" opacity="0.42"/>
+<circle cx="1211" cy="659" r="1.7" fill="var(--ink)" opacity="0.40"/>
+<circle cx="1224" cy="659" r="1.7" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1237" cy="659" r="1.7" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1250" cy="659" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1263" cy="659" r="1.7" fill="var(--ink)" opacity="0.30"/>
+<circle cx="1107" cy="672" r="1.7" fill="var(--ink)" opacity="0.30"/>
+<circle cx="1120" cy="672" r="1.7" fill="var(--ink)" opacity="0.32"/>
+<circle cx="1133" cy="672" r="1.7" fill="var(--ink)" opacity="0.34"/>
+<circle cx="1146" cy="672" r="1.7" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1159" cy="672" r="1.7" fill="var(--ink)" opacity="0.37"/>
+<circle cx="1172" cy="672" r="1.7" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1185" cy="672" r="1.7" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1198" cy="672" r="1.7" fill="var(--ink)" opacity="0.38"/>
+<circle cx="1211" cy="672" r="1.7" fill="var(--ink)" opacity="0.36"/>
+<circle cx="1224" cy="672" r="1.7" fill="var(--ink)" opacity="0.35"/>
+<circle cx="1237" cy="672" r="1.7" fill="var(--ink)" opacity="0.33"/>
+<circle cx="1250" cy="672" r="1.7" fill="var(--ink)" opacity="0.31"/>
+<circle cx="1263" cy="672" r="1.7" fill="var(--ink)" opacity="0.29"/>
+<path d="M560,265V205H620 M1440,205H1500V265 M1500,740V800H1440 M620,800H560V740" fill="none" stroke="var(--ink)" stroke-width="2" opacity="0.55"/>
+<path d="M930,474V430H974 M1336,430H1380V474 M1380,736V780H1336 M974,780H930V736" fill="none" stroke="var(--ink)" stroke-width="2.4" opacity="0.8"/>
+<rect x="1100" y="548" width="166" height="130" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+<path d="M250,210 L520,330 L760,300 L900,470 L1060,560 L1182,612" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.8"/>
+<circle cx="250" cy="210" r="7" fill="var(--cover-bg)" stroke="var(--ink)" stroke-width="1.8"/>
+<circle cx="520" cy="330" r="7" fill="var(--cover-bg)" stroke="var(--ink)" stroke-width="1.8"/>
+<circle cx="760" cy="300" r="7" fill="var(--cover-bg)" stroke="var(--ink)" stroke-width="1.8"/>
+<circle cx="900" cy="470" r="7" fill="var(--cover-bg)" stroke="var(--ink)" stroke-width="1.8"/>
+<circle cx="1060" cy="560" r="7" fill="var(--cover-bg)" stroke="var(--ink)" stroke-width="1.8"/>
+<circle cx="1182" cy="612" r="26" fill="none" stroke="var(--accent)" stroke-width="1.6" opacity="0.6"/>
+<circle cx="1182" cy="612" r="10" fill="var(--accent)"/>
+</svg>
+
+
+</figure>
+          <p class="essay-byline">By <span class="essay-author">Shengchao Chen</span> · <span class="nowrap">Nov 4, 2026</span> · <span class="nowrap">13 min read</span></p>
+        </header>
+
+        <div class="essay-grid">
+          <div class="prose">
+            <p>The most important pixels in an image are usually the fewest. I learned this long before I worked on agents. In weather radar, the storm cell that matters is a small bright patch in a large, mostly quiet field. In satellite imagery, the target you are asked to classify may occupy a fraction of a percent of the scene. In a chest X-ray, the sign of disease can be a faint shadow that a resized thumbnail erases completely. Across very different domains, the same pattern kept appearing: the answer was in the image, but in a part of it that was easy to miss.</p>
+
+<figure class="post-figure">
+  <img src="/assets/img/blog/radar-quad-state-supercell.jpg" alt="Weather radar reflectivity map of a large supercell storm over western Kentucky, with a tiny magenta debris signature just south of the town of Mayfield" width="1100" height="970" loading="lazy" decoding="async" />
+  <p class="post-figure-credit">Image: U.S. National Weather Service, NEXRAD KPAH · Public domain · via <a href="https://commons.wikimedia.org/wiki/File:Radar_of_the_Quad-State_Supercell_prior_to_impacting_Mayfield,_Kentucky.png">Wikimedia Commons</a></p>
+  <figcaption>Radar reflectivity of the December 2021 Quad-State supercell over western Kentucky. The tornado's debris signature is the small magenta patch just below the Mayfield label, a few pixels in an image dominated by rain. This is what most hard visual problems look like.</figcaption>
+</figure>
+
+<p>For most of that time, the model never had to deal with this problem. We did. Someone decided how to tile the image, what resolution to use, which region to crop and what to throw away. The model saw whatever window we chose for it.</p>
+
+<p>That has changed. Vision-language models can now decide for themselves where to look. They crop, zoom, call tools, look again and only then answer. I have spent the last stretch of my research trying to understand what this change really means, and I have come to a conclusion. The hard part of visual search is no longer seeing. It is deciding, and above all, learning which decisions deserve the credit.</p>
+
+<h2 id="before-agents-we-did-the-looking">Before agents, we did the looking</h2>
+
+<p>My early work in vision was all about building better eyes. For weather, that meant models for radar echo extrapolation and multi-label weather recognition. For remote sensing, it meant fine-grained classification of targets in large scenes. For medicine, it meant recognizing pneumonia in chest X-rays and retinal disease in fundus images. In each case, the progress came from architecture: attention here, a multiscale fusion there, a transformer where a CNN used to be.</p>
+
+<p>What I did not appreciate at the time was how much reasoning happened <em>before</em> the model ever ran. Choosing the field of view, the resolution and the crop was itself a judgement about where the answer was likely to be. A radiologist does this naturally: a quick look at the whole film, then a long look at the region that seems wrong. Our pipelines did it with fixed rules, and the model inherited whatever those rules got right or wrong.</p>
+
+<p>Psychologists have known for a long time how much of seeing is choosing. In the 1960s, Alfred Yarbus recorded people’s eye movements while they looked at a painting, and found that the path their eyes took depended on the question they had been asked. Same person, same picture, different question, completely different search.</p>
+
+<figure class="post-figure">
+  <img src="/assets/img/blog/yarbus-unexpected-visitor.jpg" alt="Ilya Repin&#39;s painting Unexpected Visitor beside seven tangled eye-movement traces recorded from one viewer, each for a different question such as giving the ages of the people or remembering their clothes" width="808" height="690" loading="lazy" decoding="async" />
+  <p class="post-figure-credit">Image: after A. L. Yarbus (1967), Eye Movements and Vision · Public domain · via <a href="https://commons.wikimedia.org/wiki/File:Yarbus_The_Visitor.jpg">Wikimedia Commons</a></p>
+  <figcaption>Yarbus (1967): one viewer, one painting, seven questions. Asked to judge the family's wealth, the eyes roam over furniture and clothing; asked for the people's ages, they jump from face to face. Where we look is part of how we think.</figcaption>
+</figure>
+
+<p><strong>Whoever chooses the view does half of the reasoning.</strong></p>
+
+<p>For years, that half belonged to us.</p>
+
+<h2 id="when-the-model-holds-the-camera">When the model holds the camera</h2>
+
+<p>The shift happened quietly. Once vision-language models could call tools in the middle of their reasoning, cropping and zooming became actions like any other. What some labs call “thinking with images” is, structurally, an agent: it observes, decides on an action, observes again and eventually commits to an answer.</p>
+
+<figure class="post-loop">
+  <ol>
+    <li><span class="post-loop-name">Glance</span><span class="post-loop-desc">See the whole image at low resolution</span></li>
+    <li><span class="post-loop-name">Choose</span><span class="post-loop-desc">Pick a region worth a closer look</span></li>
+    <li><span class="post-loop-name">Inspect</span><span class="post-loop-desc">Crop or zoom, and read the detail</span></li>
+    <li><span class="post-loop-name">Decide</span><span class="post-loop-desc">Commit to an answer, or look again</span></li>
+  </ol>
+  <p class="post-loop-return"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12A7.5 7.5 0 1 1 17.3 6.7L20 9.4" /><path d="M20 4.4v5h-5" /></svg> Repeat until one more look is no longer worth its cost</p>
+  <figcaption>The loop behind every visual search. Each pass ends in the same question: commit, or look again?</figcaption>
+</figure>
+
+<p>This sounds like a small change in interface. It is a large change in the problem.</p>
+
+<p>When perception is a single forward pass, every input gets the same amount of computation, and a mistake is a mistake. When perception becomes a policy, the amount of looking varies from one image to the next, and mistakes compound. A model that zooms into the wrong quadrant early can spend the rest of its budget searching carefully in a place where the answer never was. A search that eventually succeeds usually contains a few decisive observations buried among many unremarkable ones.</p>
+
+<p>In other words, visual search became a long-horizon problem. And long-horizon problems bring a familiar difficulty: when the episode finally ends, which step was responsible?</p>
+
+<h2 id="the-first-instinct-reward-the-answer">The first instinct: reward the answer</h2>
+
+<p>The default way to train such models is the recipe that worked so well for mathematical reasoning: reinforcement learning on the final answer. Correct answer, reward. Wrong answer, nothing. It is simple, it scales, and it needs no labels beyond the answer itself.</p>
+
+<p>For long visual search, I found it a blunt instrument, and the reasons are worth spelling out.</p>
+
+<ul>
+  <li><strong>It cannot tell useful looks from wasted ones.</strong> A trajectory with three decisive crops and seventeen idle ones receives the same reward as a clean three-step search.</li>
+  <li><strong>It rewards luck.</strong> A model that wanders around the image and stumbles onto the answer is reinforced as strongly as one that searched with purpose.</li>
+  <li><strong>It punishes good search.</strong> A model that found exactly the right region and then misread a single digit gets nothing, and every sensible step it took is pushed down along with the mistake.</li>
+</ul>
+
+<p>The result is not just slower learning. It is the wrong habits. Models trained this way tend to drift towards one of two extremes: they look too little and guess, or they look at everything to be safe. Neither is what we want. What we want is a model that looks more when it is uncertain and less when it already knows.</p>
+
+<p><strong>Sparse rewards do not only slow learning down. They teach the wrong lessons.</strong></p>
+
+<blockquote class="pull">
+  <p>A good searcher is not the one that looks the most. It is the one that knows when one more look is worth it.</p>
+</blockquote>
+
+<h2 id="putting-credit-at-the-joints">Putting credit at the joints</h2>
+
+<p>If the problem is credit assignment, then the work is to put credit where it belongs. Over the past year my group has approached this from several angles, each starting from a realization about where the credit was hiding.</p>
+
+<p>The first realization was that <strong>visual search is unusually checkable</strong>. Much of it is geometry, and geometry can be computed rather than judged. Whether a crop overlaps the target, whether the search is getting closer, whether a region has already been covered: these can be scored at every step without asking another model for its opinion. That observation led to our hider–seeker self-play work, where one policy hides targets and another searches for them, and progress along a long search is rewarded with geometry-verifiable signals instead of a single verdict at the end.</p>
+
+<p>The second was that <strong>the most important decision is often the smallest</strong>. Commit now, or look again? That choice decides both accuracy and cost, and it is exactly the choice that outcome rewards supervise least. So we isolated it: from the same search state, roll out one continuation that commits and one that looks again, and use the cost-aware difference in their returns as the value of one more observation. That credit goes only to the tokens that made the decision. When we measured existing models on this decision, they turned out to be poorly selective about when to look again, which says something about how much of their apparent search ability is habit rather than judgement.</p>
+
+<p>The third was that <strong>the bottleneck moves during training</strong>. Spatial reasoning over images passes through perception, decomposition and inference, and which stage limits accuracy changes as the model improves. A fixed process reward is tuned for a bottleneck that may no longer exist. Letting the reward weights follow the policy, increasing the weight on whichever stage currently matters most, turned out to be more important than I expected.</p>
+
+<p>These look like different techniques. To me they share a single idea: a long trajectory has natural joints, whether geometric steps, binary decisions or reasoning stages, and feedback should arrive at those joints rather than only at the end.</p>
+
+<h2 id="lessons-beyond-visual-search">Lessons beyond visual search</h2>
+
+<p>Visual search started as a specific problem for me. It has become the place where I think most clearly about agents in general. Several lessons from it seem broader than the domain.</p>
+
+<h3 id="the-environment-is-the-research">The environment is the research</h3>
+
+<p>When people talk about progress in reinforcement learning, they usually talk about algorithms. My experience is that the algorithm is rarely where the leverage is. The leverage is in the environment: what counts as an action, what can be observed, what can be verified and when. Change what a step means, or what is scored, and the same algorithm learns something completely different.</p>
+
+<p>Shunyu Yao made a related argument in <a href="https://ysymyth.github.io/The-Second-Half/"><em>The Second Half</em></a>: as methods converge, defining the problem and the evaluation becomes the main work. I would put it more bluntly for agent research. <strong>The design of the environment is the design of the agent.</strong> Most of what our models learn to do, they learn because of what we decided to reward.</p>
+
+<h3 id="verifiability-decides-what-gets-solved">Verifiability decides what gets solved</h3>
+
+<figure class="post-figure">
+  <img src="/assets/img/blog/sudoku-solve-vs-check.png" alt="A Sudoku puzzle with only some digits filled in, beside the same grid fully solved" width="1400" height="680" loading="lazy" decoding="async" />
+  <p class="post-figure-credit">Puzzle: Tim Stellmach, <a href="https://commons.wikimedia.org/wiki/File:Sudoku_Puzzle_by_L2G-20050714_standardized_layout.svg">CC0</a> · Solution: Cburnett, <a href="https://commons.wikimedia.org/wiki/File:Sudoku_Puzzle_by_L2G-20050714_solution_standardized_layout.svg">CC BY-SA 3.0</a> · combined side by side · via Wikimedia Commons</p>
+  <figcaption>Left: a puzzle. Right: its solution. Finding the right-hand grid can take a person half an hour; checking it takes a minute. Tasks with this shape, hard to solve and easy to check, are the ones learning systems tend to conquer first.</figcaption>
+</figure>
+
+<p>Jason Wei has <a href="https://www.jasonwei.net/blog">written</a> about the asymmetry between solving and verifying: tasks that are easy to check tend to be the ones AI masters first. Visual search is a good illustration. It is hard to do and, thanks to geometry, relatively easy to check. That combination is exactly why it is a productive training ground, and why I expect ideas from it to transfer to web agents, GUI agents and embodied agents, which share the same structure of long searches through large spaces with checkable progress.</p>
+
+<p>The flip side is a warning. Where progress is hard to verify, as it is in much of open-ended reasoning, the same methods will struggle, and benchmarks will quietly reward whatever is easiest to measure. When I design a new task now, the first question I ask is not “is this hard?” but “can I check every step of it?”</p>
+
+<h3 id="when-data-are-scarce-let-the-problem-generate-itself">When data are scarce, let the problem generate itself</h3>
+
+<figure class="post-figure post-figure--side">
+  <img src="/assets/img/blog/tissot-hide-and-seek.jpg" alt="James Tissot&#39;s painting Hide and Seek: children hide behind a screen and furniture in a cluttered Victorian drawing room while a small girl crawls across the rug looking for them" width="951" height="1300" loading="lazy" decoding="async" />
+  <p class="post-figure-credit">Painting: James Tissot, National Gallery of Art · CC0 · via <a href="https://commons.wikimedia.org/wiki/File:James_Jacques_Joseph_Tissot,_Hide_and_Seek,_c._1877,_NGA_56669.jpg">Wikimedia Commons</a></p>
+  <figcaption>James Tissot, Hide and Seek (c. 1877). The oldest self-play game there is: the hiders set the difficulty, and the seeker gets better because of it. Count the children before reading on.</figcaption>
+</figure>
+
+<p>Long-horizon search data is expensive to label. Someone has to decide not only the answer but which steps were good. Self-play offers a way around this. If one agent creates tasks and another solves them, the task generator can be rewarded for staying at the edge of what the solver can do, neither trivial nor impossible. In our work on pursuit-evasion self-play for language reasoning, the task-setter’s reward peaks when the solver succeeds about half the time. That turns “barely solvable” from a hand-tuned filter into something the system learns.</p>
+
+<p>I find this one of the more hopeful ideas in the field. It suggests that for many agentic skills, the bottleneck is not data at all, but a well-designed game.</p>
+
+<h3 id="looking-has-a-price">Looking has a price</h3>
+
+<p>Every observation costs something. In a benchmark it costs tokens and latency. In pathology or remote sensing it costs computation over gigapixel images. For a drone or a robot it costs real time and energy that cannot be recovered. And for a clinician working alongside a model, it costs attention.</p>
+
+<figure class="post-figure">
+  <img src="/assets/img/blog/hirise-perseverance-ingenuity.jpg" alt="Black-and-white orbital image of rippled Martian terrain with a red circle around a tiny dark dot, the Ingenuity helicopter" width="1342" height="1090" loading="lazy" decoding="async" />
+  <p class="post-figure-credit">Image: NASA/JPL-Caltech/University of Arizona (PIA25174) · Public domain · via <a href="https://commons.wikimedia.org/wiki/File:PIA25174_Ingenuity_captured_by_Hirise_camera_on_mars_reconaissance_orbiter.jpg">Wikimedia Commons</a></p>
+  <figcaption>NASA's Ingenuity helicopter, photographed from orbit by the HiRISE camera in February 2022: the dark dot inside the red circle, about 200 metres from the Perseverance rover. For an agent that has to fly, drive or point a camera, every extra look is paid for in time and energy.</figcaption>
+</figure>
+
+<p>The field still treats this cost as an afterthought. We report accuracy and perhaps mention how many tool calls were used. But suppose one system reaches 80 percent accuracy with four looks and another reaches 81 percent with forty. Those are not close competitors. They are different systems, suited to different worlds. <strong>Cost belongs inside the objective during training, and evaluation should report accuracy against the number of observations, not accuracy alone.</strong></p>
+
+<h3 id="knowing-when-to-stop-is-part-of-intelligence">Knowing when to stop is part of intelligence</h3>
+
+<figure class="post-figure post-figure--side">
+  <img src="/assets/img/blog/radiologist-reading.jpg" alt="A navy radiologist seated at a workstation, studying arm X-rays on two large monitors" width="825" height="1100" loading="lazy" decoding="async" />
+  <p class="post-figure-credit">Photo: U.S. Navy, Ellen Maurer · Public domain · via <a href="https://commons.wikimedia.org/wiki/File:US_Navy_030221-N-2338M-001_Navy_Radiologist_Lt._Cmdr._Roy_Rice,_MC,_reviews_a_digital_X-ray_before_importing_it_into_the_Comfort%27s_RADWORKS_system.jpg">Wikimedia Commons</a></p>
+  <figcaption>A radiologist reviewing digital X-rays aboard the hospital ship USNS Comfort. Much of the expertise is in deciding quickly what does not need a second look.</figcaption>
+</figure>
+
+<p>Watch an expert radiologist and you will notice that much of their skill is in what they do not look at. They recognize quickly when an image is normal, and spend their attention where it is needed. The same is true of an experienced field geologist, or a forecaster scanning a radar loop. Expertise is not exhaustive search. It is selective search.</p>
+
+<p>Our models are not yet like this. They rarely say “the target is not in this image” and stop. They keep looking, or they invent an answer. Teaching an agent to stop, and to abstain when the evidence is not there, seems to me as important as teaching it to search well, and much less studied.</p>
+
+<h3 id="bigger-eyes-versus-better-judgement">Bigger eyes versus better judgement</h3>
+
+<figure class="post-figure post-figure--side">
+  <img src="/assets/img/blog/hubble-deep-field.jpg" alt="The Hubble Deep Field: a black patch of sky filled with thousands of small, colourful galaxies" width="1100" height="1077" loading="lazy" decoding="async" />
+  <p class="post-figure-credit">Image: R. Williams, NASA, ESA, STScI · Public domain · via <a href="https://commons.wikimedia.org/wiki/File:HubbleDeepField.800px.jpg">Wikimedia Commons</a></p>
+  <figcaption>The Hubble Deep Field, December 1995. The telescope stared for ten days at a tiny patch of sky that looked almost empty, and found it full of galaxies. A better eye made the discovery possible; the decision about where to point it made it happen.</figcaption>
+</figure>
+
+<p>For a decade, progress in visual understanding mostly came from better eyes: higher resolution, larger encoders, more pixels per token. That progress was real, and the bitter lesson suggests we should not bet against more scale. But I have come to think that scale and judgement are not in competition. More capable perception makes good search policies <em>more</em> valuable, not less, because each look yields more information. The open question is how to spend that capability wisely, and that is a question about decisions, not about pixels.</p>
+
+<h2 id="what-comes-next">What comes next</h2>
+
+<p>A few problems seem to me both important and wide open.</p>
+
+<p><strong>Memory of where you have been.</strong> Long searches need a record of what has already been ruled out. Without it, models revisit the same region and mistake repetition for diligence. I suspect the right representation is something like a map: spatial, persistent and cheap to update.</p>
+
+<figure class="post-figure">
+  <img src="/assets/img/blog/perseverance-traverse.jpg" alt="Orbital map of Jezero Crater on Mars with a short white path showing where the Perseverance rover has driven and a long blue line showing its planned route to the river delta" width="831" height="510" loading="lazy" decoding="async" />
+  <p class="post-figure-credit">Image: NASA/JPL-Caltech (PIA25027) · Public domain · via <a href="https://commons.wikimedia.org/wiki/File:Traverse_From_Seitah_to_Jezero_Delta_(PIA25027).jpg">Wikimedia Commons</a></p>
+  <figcaption>A rover's memory, drawn as a map. The white line is where Perseverance had already driven in Jezero Crater; the blue line is the route planned towards the ancient river delta. Long searches need exactly this: a record of where you have been, and a plan for where to look next.</figcaption>
+</figure>
+
+<p><strong>Longer horizons in the physical world.</strong> Video, 3D scenes and embodied agents stretch the horizon from tens of steps to hundreds, and each observation becomes physically expensive. Everything I have described about credit and cost becomes more severe.</p>
+
+<p><strong>Evaluation that scores judgement.</strong> We need benchmarks that ask not only whether the final answer was right, but whether the model looked in the right places, looked enough and stopped at the right time.</p>
+
+<p><strong>A shared science of search.</strong> Visual search, web browsing, code navigation and scientific exploration are all, at heart, searches through large spaces under a budget. I would like to see these communities borrow more from each other, because I think they are solving the same problem with different vocabularies.</p>
+
+<p>When I was building models for radar and X-rays, I thought the goal was to see more clearly. I now think the goal was always to look more wisely. The past few years gave our models better eyes. The next few will have to teach them where to look, and when to stop.</p>
+
+          </div>
+          <aside class="essay-toc" aria-label="Contents" hidden>
+            <p class="essay-toc-title">In this post</p>
+            <ol></ol>
+          </aside>
+        </div>
+
+        <footer class="essay-foot">
+          <p class="essay-filed">Filed under agents · visual search · reinforcement learning · reflections</p>
+          <a class="essay-back" href="/blog/"><span aria-hidden="true">←</span> All posts</a>
+        </footer>
+      </article>
+      <script>
+        (function () {
+          var bar = document.querySelector('.progress span');
+          var prose = document.querySelector('.prose');
+          if (!bar || !prose) return;
+
+          var toc = document.querySelector('.essay-toc');
+          var heads = Array.prototype.slice.call(prose.querySelectorAll('h2'));
+          var links = [];
+          var romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+          if (toc && heads.length > 1) {
+            var list = toc.querySelector('ol');
+            heads.forEach(function (h, i) {
+              if (!h.id) h.id = 'section-' + (i + 1);
+              var li = document.createElement('li');
+              var a = document.createElement('a');
+              a.href = '#' + h.id;
+              var num = document.createElement('span');
+              num.className = 'essay-toc-num';
+              num.textContent = (romans[i] || String(i + 1)) + '.';
+              var label = document.createElement('span');
+              label.textContent = h.textContent;
+              a.appendChild(num);
+              a.appendChild(label);
+              li.appendChild(a);
+              list.appendChild(li);
+              links.push(a);
+            });
+            toc.hidden = false;
+          }
+
+          var ticking = false;
+          function update() {
+            var r = prose.getBoundingClientRect();
+            var done = Math.min(1, Math.max(0, -r.top / Math.max(r.height - window.innerHeight, 1)));
+            bar.style.transform = 'scaleX(' + done + ')';
+            if (links.length) {
+              var active = -1;
+              for (var i = 0; i < heads.length; i++) {
+                if (heads[i].getBoundingClientRect().top < window.innerHeight * 0.3) active = i;
+              }
+              links.forEach(function (a, i) {
+                if (i === active) a.setAttribute('aria-current', 'true');
+                else a.removeAttribute('aria-current');
+              });
+            }
+            ticking = false;
+          }
+          window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+          }, { passive: true });
+          window.addEventListener('resize', update);
+          update();
+        })();
+      </script>
+      
+    </main>
+
+    <footer class="colophon">
+      <p>© 2026 Shengchao Chen · Written in Sydney</p>
+      <p>Set in Gloock &amp; Literata</p>
+    </footer>
+
+    <script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById('theme-toggle');
+    var system = window.matchMedia('(prefers-color-scheme: dark)');
+    var svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+    var icons = {
+      moon: svg + '<path d="M20.4 13.6A8.6 8.6 0 1 1 10.4 3.6a7.4 7.4 0 0 0 10 10z"/></svg>',
+      sun: svg + '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.28 5.28l1.77 1.77M16.95 16.95l1.77 1.77M5.28 18.72l1.77-1.77M16.95 7.05l1.77-1.77"/></svg>'
+    };
+
+    function current() {
+      return root.dataset.theme || (system.matches ? 'dark' : 'light');
+    }
+
+    function render() {
+      var dark = current() === 'dark';
+      var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.innerHTML = dark ? icons.sun : icons.moon;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+
+    button.addEventListener('click', function () {
+      root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      render();
+    });
+    system.addEventListener('change', render);
+    button.hidden = false;
+    render();
+  })();
+</script>
+
+  </body>
+</html>
